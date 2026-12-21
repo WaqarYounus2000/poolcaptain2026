@@ -1,16 +1,33 @@
 import Image from "next/image";
 import Link from "next/link";
-import { FaArrowRight, FaCheckCircle } from "react-icons/fa";
+
+import {
+  FaArrowRight,
+  FaCheckCircle,
+  FaChevronRight,
+  FaTools,
+  FaTruck,
+  FaAward,
+  FaWater,
+} from "react-icons/fa";
+
 import InstagramGallery from "@/components/InstagramGallery";
-import "./page.css";
-export const dynamic = "force-dynamic";
+import FAQComponent from "@/components/FAQComponent";
+
 import connectDB from "@/lib/mongodb";
 import Product from "@/models/Product";
 
-import FAQComponent from "@/components/FAQComponent";
-import { poolchemicalsfaqs } from "@/data/poolchemicalsfaqs";
 
-// ================= SEO METADATA =================
+
+import "./page.css";
+
+export const dynamic = "force-dynamic";
+
+
+/* =========================================
+   SEO METADATA
+========================================= */
+
 export async function generateMetadata({ params }) {
   const { category, slug } = await params;
 
@@ -18,243 +35,575 @@ export async function generateMetadata({ params }) {
 
   const product = await Product.findOne({ slug }).lean();
 
+  if (!product) {
+    return {
+      title: "Product Not Found | Pool Captain",
+      robots: {
+        index: false,
+        follow: false,
+      },
+    };
+  }
+  console.log(product.faqs)
+
+  const productTitle = product.seoTitle?.trim() || product.title;
+
   return {
     metadataBase: new URL("https://poolcaptain.pk"),
 
-    title: product?.seoTitle + " " + "- Pool Captain",
-    description: product?.seoDesc || "",
-    keywords: product?.keywords?.join(", ") || "",
+    title: `${productTitle} | Pool Captain`,
+
+    description:
+      product.seoDesc?.trim() ||
+      product.shortDesc ||
+      `Explore ${product.title} at Pool Captain. Swimming pool products and equipment in Karachi, Pakistan.`,
+
+    keywords: Array.isArray(product.keywords)
+      ? product.keywords.join(", ")
+      : "",
 
     alternates: {
       canonical: `/pool-products/${category}/${slug}`,
     },
+
+    openGraph: {
+      title: `${productTitle} | Pool Captain`,
+      description:
+        product.seoDesc?.trim() || product.shortDesc || "",
+      url: `https://poolcaptain.pk/pool-products/${category}/${slug}`,
+      siteName: "Pool Captain",
+      images: product.image
+        ? [
+          {
+            url: product.image,
+            alt: product.title,
+          },
+        ]
+        : [],
+      type: "website",
+    },
   };
 }
-// ================= PAGE =================
+
+
+/* =========================================
+   REUSABLE CONTENT SECTION
+========================================= */
+
+function InformationSection({
+  title,
+  items,
+  variant = "",
+}) {
+  if (!Array.isArray(items) || items.length === 0) {
+    return null;
+  }
+
+  return (
+    <section className={`infoSection ${variant}`}>
+      <div className="infoSectionHeader">
+        <span className="infoSectionLine" />
+
+        <h2>{title}</h2>
+
+        <span className="infoSectionCount">
+          {String(items.length).padStart(2, "0")}
+        </span>
+      </div>
+
+      <div className="infoGrid">
+        {items.map((item, index) => (
+          <div
+            key={`${title}-${index}`}
+            className="infoItem"
+          >
+            <span className="infoItemIcon">
+              <FaCheckCircle aria-hidden="true" />
+            </span>
+
+            <span>{item}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+
+/* =========================================
+   TECHNICAL SPECIFICATION SECTION
+========================================= */
+
+const technicalSections = [
+  {
+    key: "materialConstruction",
+    number: "01",
+    title: "Material Construction",
+  },
+  {
+    key: "designFeatures",
+    number: "02",
+    title: "Design Features",
+  },
+  {
+    key: "performance",
+    number: "03",
+    title: "Performance",
+  },
+  {
+    key: "application",
+    number: "04",
+    title: "Application",
+  },
+  {
+    key: "durability",
+    number: "05",
+    title: "Durability",
+  },
+];
+
+
+/* =========================================
+   PRODUCT DETAIL PAGE
+========================================= */
+
 export default async function ProductDetail({ params }) {
-  const { slug } = await params;
+  const { category, slug } = await params;
 
   await connectDB();
 
-  // ✅ fetch from MongoDB (MAIN SOURCE)
+  // MongoDB remains the main product data source.
   const product = await Product.findOne({ slug }).lean();
 
   if (!product) {
     return (
-      <div className="notFound">
+      <main className="notFound">
+        <span className="notFoundEyebrow">
+          POOL CAPTAIN · PRODUCT COLLECTION
+        </span>
+
         <h1>Product Not Found</h1>
-      </div>
+
+        <p>
+          The product you are looking for may no longer be available.
+          Explore our other swimming pool products.
+        </p>
+
+        <Link href="/pool-products" className="notFoundButton">
+          Browse Products
+          <FaArrowRight />
+        </Link>
+      </main>
     );
   }
+
+  const productTitle = product.title || "Swimming Pool Product";
+
+  const heroTitle = product.heroTitle || productTitle;
+
+  const heroDescription =
+    product.heroDesc || product.shortDesc || "";
+
+  const technicalSpec = product.technicalSpec || {};
+
+  const availableTechnicalSections = technicalSections.filter(
+    (section) => {
+      const data = technicalSpec[section.key];
+
+      return (
+        data &&
+        (data.description ||
+          (Array.isArray(data.points) && data.points.length > 0))
+      );
+    }
+  );
 
   return (
     <main className="productPage">
 
-      {/* ================= HERO ================= */}
-      <section className="hero">
+      {/* =====================================
+          BREADCRUMB
+      ===================================== */}
 
-        <div className="heroBg">
-          <Image
-            src={product.image}
-            alt={product.title}
-            fill
-            priority
-            unoptimized
-          />
-          <div className="heroOverlay" />
+      <nav className="productBreadcrumb" aria-label="Breadcrumb">
+        <Link href="/">Home</Link>
+
+        <FaChevronRight aria-hidden="true" />
+
+        <Link href="/pool-products">Pool Products</Link>
+
+        <FaChevronRight aria-hidden="true" />
+
+        <Link href={`/pool-products/${category}`}>
+          {(category || "Products").replace(/-/g, " ")}
+        </Link>
+
+        <FaChevronRight aria-hidden="true" />
+
+        <span aria-current="page">{productTitle}</span>
+      </nav>
+
+
+      {/* =====================================
+          PREMIUM PRODUCT HERO
+      ===================================== */}
+
+      <section className="productHero">
+
+        <div className="productHeroBackground">
+          {product.image && (
+            <Image
+              src={product.image}
+              alt={`${productTitle} by Pool Captain`}
+              fill
+              priority
+              sizes="100vw"
+              unoptimized
+              className="productHeroImage"
+            />
+          )}
+
+          <div className="productHeroOverlay" />
         </div>
 
-        <div className="heroInner">
+        <div className="productHeroContent">
 
-          <div className="heroBadge">
-            {product.category}
+          <div className="productHeroEyebrow">
+            <span className="heroEyebrowLine" />
+
+            <span>POOL CAPTAIN</span>
+
+            <span className="heroEyebrowDot">·</span>
+
+            <span>PRODUCT COLLECTION</span>
           </div>
 
-          <h1>{product.heroTitle}</h1>
+          <div className="productHeroBadge">
+            <FaWater aria-hidden="true" />
+            <span>{product.category || category}</span>
+          </div>
 
-          <p>{product.heroDesc || product.shortDesc}</p>
+          <h1>{heroTitle}</h1>
 
-          <div className="heroActions">
-            <Link href="/contact" className="btnPrimary">
-              Get Quote <FaArrowRight />
+          <div className="productHeroDivider">
+            <span />
+            <span />
+            <span />
+          </div>
+
+          {heroDescription && (
+            <p>{heroDescription}</p>
+          )}
+
+          <div className="productHeroActions">
+
+            <Link href="/contact" className="heroPrimaryButton">
+              <span>Request a Quote</span>
+              <FaArrowRight aria-hidden="true" />
             </Link>
 
-            <Link href="#details" className="btnGhost">
+            <Link href="#product-details" className="heroSecondaryButton">
               Explore Details
             </Link>
+
+          </div>
+
+          <div className="productHeroBottom">
+            <span>SWIMMING POOL EQUIPMENT</span>
+            <span className="productHeroBottomLine" />
+            <span>KARACHI, PAKISTAN</span>
           </div>
 
         </div>
+
+        <div className="productHeroSideText">
+          POOL CAPTAIN
+        </div>
+
       </section>
 
-      {/* ================= QUICK HIGHLIGHTS ================= */}
-      <section className="highlights">
-        <div>
-          <h4>Premium Grade</h4>
-          <p>Industrial Quality Materials</p>
+
+      {/* =====================================
+          PRODUCT HIGHLIGHTS
+      ===================================== */}
+
+      <section className="productHighlights">
+
+        <div className="highlightItem">
+          <div className="highlightIcon">
+            <FaAward aria-hidden="true" />
+          </div>
+
+          <div>
+            <h3>Premium Quality</h3>
+            <p>Quality-focused product selection</p>
+          </div>
         </div>
 
-        <div>
-          <h4>Fast Delivery</h4>
-          <p>Across Karachi</p>
+        <div className="highlightItem">
+          <div className="highlightIcon">
+            <FaTruck aria-hidden="true" />
+          </div>
+
+          <div>
+            <h3>Product Supply</h3>
+            <p>Availability across Karachi</p>
+          </div>
         </div>
 
-        <div>
-          <h4>Expert Support</h4>
-          <p>Installation Available</p>
+        <div className="highlightItem">
+          <div className="highlightIcon">
+            <FaTools aria-hidden="true" />
+          </div>
+
+          <div>
+            <h3>Expert Assistance</h3>
+            <p>Installation support available</p>
+          </div>
         </div>
+
       </section>
 
-     {/* ================= CONTENT ================= */}
-<section id="details" className="content">
 
-  <div className="sectionHeader">
-    <h2>Technical Specification - {product.title}</h2>
-    <p>{product.shortDesc}</p>
-  </div>
+      {/* =====================================
+          PRODUCT DETAILS
+      ===================================== */}
 
-  {/* ================= TECHNICAL SPEC (NEW PREMIUM UI) ================= */}
-  {product?.technicalSpec && (
-    <div className="techSpec">
+      <section
+        id="product-details"
+        className="productContent"
+      >
 
-      {/* MATERIAL CONSTRUCTION */}
-      {product.technicalSpec?.materialConstruction && (
-        <div className="techCard">
-          <h3>Material Construction</h3>
-          <p>{product.technicalSpec.materialConstruction.description}</p>
+        {/* SECTION INTRODUCTION */}
 
-          <ul>
-            {product.technicalSpec.materialConstruction.points?.map((item, i) => (
-              <li key={i}>✔ {item}</li>
-            ))}
-          </ul>
-        </div>
-      )}
+        <div className="contentHeading">
 
-      {/* DESIGN FEATURES */}
-      {product.technicalSpec?.designFeatures && (
-        <div className="techCard dark">
-          <h3>Design Features</h3>
-          <p>{product.technicalSpec.designFeatures.description}</p>
-
-          <ul>
-            {product.technicalSpec.designFeatures.points?.map((item, i) => (
-              <li key={i}>✔ {item}</li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      {/* PERFORMANCE */}
-      {product.technicalSpec?.performance && (
-        <div className="techCard">
-          <h3>Performance</h3>
-          <p>{product.technicalSpec.performance.description}</p>
-
-          <ul>
-            {product.technicalSpec.performance.points?.map((item, i) => (
-              <li key={i}>✔ {item}</li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      {/* APPLICATION */}
-      {product.technicalSpec?.application && (
-        <div className="techCard dark">
-          <h3>Application</h3>
-          <p>{product.technicalSpec.application.description}</p>
-
-          <ul>
-            {product.technicalSpec.application.points?.map((item, i) => (
-              <li key={i}>✔ {item}</li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      {/* DURABILITY */}
-      {product.technicalSpec?.durability && (
-        <div className="techCard">
-          <h3>Durability</h3>
-          <p>{product.technicalSpec.durability.description}</p>
-
-          <ul>
-            {product.technicalSpec.durability.points?.map((item, i) => (
-              <li key={i}>✔ {item}</li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-    </div>
-  )}
-
-  {/* ================= OLD SECTIONS (UNCHANGED) ================= */}
-
-  {product.features?.length > 0 && (
-    <div className="cardBlock">
-      <h3>Key Features</h3>
-      <div className="grid">
-        {product.features.map((item, i) => (
-          <div key={i} className="item">
-            <FaCheckCircle />
-            <span>{item}</span>
+          <div className="contentHeadingLabel">
+            <span>01</span>
+            PRODUCT INFORMATION
           </div>
-        ))}
-      </div>
-    </div>
-  )}
 
-  {product.specifications?.length > 0 && (
-    <div className="cardBlock dark">
-      <h3>Specifications</h3>
-      <div className="grid">
-        {product.specifications.map((item, i) => (
-          <div key={i} className="item">
-            <FaCheckCircle />
-            <span>{item}</span>
+          <h2>
+            Product Details
+            <span>.</span>
+          </h2>
+
+          <p>
+            Discover the features, technical details and applications
+            of {productTitle}.
+          </p>
+
+        </div>
+
+
+        {/* =====================================
+            TECHNICAL SPECIFICATIONS
+        ===================================== */}
+
+        {availableTechnicalSections.length > 0 && (
+          <section className="technicalSection">
+
+            <div className="technicalHeading">
+
+              <div>
+                <span className="sectionEyebrow">
+                  PRODUCT ENGINEERING
+                </span>
+
+                <h2>
+                  Technical <span>Specifications</span>
+                </h2>
+
+                <p>
+                  Product construction, design, performance and
+                  application information.
+                </p>
+              </div>
+
+              <div className="technicalHeadingNumber">
+                TECHNICAL
+                <strong>01</strong>
+              </div>
+
+            </div>
+
+
+            <div className="technicalGrid">
+
+              {availableTechnicalSections.map((section) => {
+                const data = technicalSpec[section.key];
+
+                const points = Array.isArray(data.points)
+                  ? data.points.filter(
+                    (point) => typeof point === "string"
+                  )
+                  : [];
+
+                return (
+                  <article
+                    key={section.key}
+                    className="technicalCard"
+                  >
+
+                    <div className="technicalCardTop">
+
+                      <span className="technicalNumber">
+                        {section.number}
+                      </span>
+
+                      <span className="technicalCardLine" />
+
+                    </div>
+
+                    <h3>{section.title}</h3>
+
+                    {data.description && (
+                      <p className="technicalDescription">
+                        {data.description}
+                      </p>
+                    )}
+
+                    {points.length > 0 && (
+                      <ul className="technicalList">
+                        {points.map((item, index) => (
+                          <li key={`${section.key}-${index}`}>
+                            <FaCheckCircle aria-hidden="true" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+
+                  </article>
+                );
+              })}
+
+            </div>
+
+          </section>
+        )}
+
+
+        {/* =====================================
+            FEATURES
+        ===================================== */}
+
+        <InformationSection
+          title="Key Features"
+          items={product.features}
+          variant="featuresSection"
+        />
+
+
+        {/* =====================================
+            SPECIFICATIONS
+        ===================================== */}
+
+        <InformationSection
+          title="Specifications"
+          items={product.specifications}
+          variant="specificationsSection"
+        />
+
+
+        {/* =====================================
+            BENEFITS
+        ===================================== */}
+
+        <InformationSection
+          title="Product Benefits"
+          items={product.benefits}
+          variant="benefitsSection"
+        />
+
+
+        {/* =====================================
+            PRODUCT GALLERY
+        ===================================== */}
+
+        {Array.isArray(product.gallery) &&
+          product.gallery.length > 0 && (
+            <section className="productGallerySection">
+
+              <div className="galleryHeading">
+
+                <div>
+                  <span className="sectionEyebrow">
+                    VISUAL COLLECTION
+                  </span>
+
+                  <h2>
+                    Product <span>Gallery</span>
+                  </h2>
+
+                  <p>
+                    Explore product images and additional visual details.
+                  </p>
+                </div>
+
+                <span className="galleryHeadingNumber">
+                  GALLERY · 01
+                </span>
+
+              </div>
+
+              <div className="productGallery">
+                <InstagramGallery images={product.gallery} />
+              </div>
+
+            </section>
+          )}
+
+
+        {/* =====================================
+            CONTACT CTA
+        ===================================== */}
+
+        <section className="productCTA">
+
+          <div className="ctaPattern" />
+
+          <div className="ctaContent">
+
+            <span className="ctaEyebrow">
+              POOL CAPTAIN · KARACHI
+            </span>
+
+            <h2>
+              Looking for Pricing or
+              <span> Installation?</span>
+            </h2>
+
+            <p>
+              Contact Pool Captain for product information, pricing
+              and assistance with your swimming pool requirements.
+            </p>
+
+            <Link href="/contact" className="ctaButton">
+              <span>Contact Our Team</span>
+              <FaArrowRight aria-hidden="true" />
+            </Link>
+
           </div>
-        ))}
-      </div>
-    </div>
-  )}
 
-  {product.benefits?.length > 0 && (
-    <div className="cardBlock">
-      <h3>Benefits</h3>
-      <div className="grid">
-        {product.benefits.map((item, i) => (
-          <div key={i} className="item">
-            <FaCheckCircle />
-            <span>{item}</span>
+          <div className="ctaBrand">
+            <span>PC</span>
+            <div />
+            <small>POOL CAPTAIN</small>
           </div>
-        ))}
-      </div>
-    </div>
-  )}
 
-  {product.gallery?.length > 0 && (
-    <div className="gallerySection">
-      <h3>Product Gallery</h3>
-      <InstagramGallery images={product.gallery} />
-    </div>
-  )}
+        </section>
 
-  {/* CTA */}
-  <div className="cta">
-    <h2>Need Installation or Pricing?</h2>
-    <p>Get expert consultation and best price in Karachi.</p>
+      </section>
 
-    <Link href="/contact" className="ctaBtn">
-      Contact Now <FaArrowRight />
-    </Link>
-  </div>
 
-</section>
+      {/* =====================================
+          FAQ
+      ===================================== */}
 
-      {/* FAQ */}
-      <FAQComponent faqs={poolchemicalsfaqs} />
+      {product?.faqs?.length > 0 && (
+        <FAQComponent faqs={product.faqs} />
+      )}
 
     </main>
   );

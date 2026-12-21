@@ -1,7 +1,8 @@
+
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 import {
     FaClipboardList,
@@ -9,77 +10,122 @@ import {
     FaWater,
     FaCogs,
     FaCheckCircle,
-    FaBuilding
+    FaBuilding,
 } from "react-icons/fa";
+
 import "@/styles/ourprocess.css";
+
 const processData = [
     {
-        icon: <FaClipboardList />,
+        icon: FaClipboardList,
         title: "Site Inspection & Planning",
-        desc: "We analyze site conditions and plan custom swimming pool construction, maintenance or renovation based on client requirements."
+        desc: "We analyze site conditions and plan custom swimming pool construction, maintenance or renovation based on client requirements.",
     },
     {
-        icon: <FaTools />,
+        icon: FaTools,
         title: "Technical Design & Engineering",
-        desc: "Our engineers design pool structure, plumbing layout, filtration system and waterproofing with modern standards."
+        desc: "Our engineers design pool structure, plumbing layout, filtration system and waterproofing with modern standards.",
     },
     {
-        icon: <FaWater />,
+        icon: FaWater,
         title: "Pool Construction & Installation",
-        desc: "We execute full swimming pool construction including concrete work, tiling, waterproofing and hydraulic systems."
+        desc: "We execute full swimming pool construction including concrete work, tiling, waterproofing and hydraulic systems.",
     },
     {
-        icon: <FaCogs />,
+        icon: FaCogs,
         title: "Equipment & System Setup",
-        desc: "Installation of pool pumps, filters, chemical dosing systems, heating systems and water treatment equipment."
+        desc: "Installation of pool pumps, filters, chemical dosing systems, heating systems and water treatment equipment.",
     },
     {
-        icon: <FaCheckCircle />,
+        icon: FaCheckCircle,
         title: "Testing & Quality Assurance",
-        desc: "We test water quality, leakage, filtration performance and safety standards before project handover."
+        desc: "We test water quality, leakage, filtration performance and safety standards before project handover.",
     },
     {
-        icon: <FaBuilding />,
+        icon: FaBuilding,
         title: "Maintenance & After-Sales Support",
-        desc: "Regular pool maintenance, repair services, cleaning, chemical supply and long-term technical support."
-    }
+        desc: "Regular pool maintenance, repair services, cleaning, chemical supply and long-term technical support.",
+    },
 ];
 
 export default function OurProcess() {
+    const shouldReduceMotion = useReducedMotion();
+
     return (
-        <section className="process_section">
+        <section
+            className="process_section"
+            aria-labelledby="our-process-title"
+        >
 
             {/* HEADER */}
+
             <div className="process_header">
-                <h2 className="our-prof-process-title">Our Professional Process</h2>
+
+                <h2
+                    className="our-prof-process-title"
+                    id="our-process-title"
+                >
+                    Our Professional Process
+                </h2>
+
                 <p className="our-prof-process-desc">
-                    Complete swimming pool construction, maintenance, repair, filtration and spa engineering workflow in Pakistan.
+                    Complete swimming pool construction, maintenance,
+                    repair, filtration and spa engineering workflow in Pakistan.
                 </p>
+
             </div>
 
-            {/* GRID */}
+            {/* PROCESS GRID */}
+
             <div className="process_grid">
 
-                {processData.map((item, index) => (
-                    <motion.div
-                        key={index}
-                        className="process_card"
-                        initial={{ opacity: 0, y: 50 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5, delay: index * 0.1 }}
-                        viewport={{ once: true }}
-                        whileHover={{ y: -8 }}
-                    >
+                {processData.map((item, index) => {
+                    const Icon = item.icon;
 
-                        <div className="process_icon">
-                            {item.icon}
-                        </div>
+                    return (
+                        <motion.article
+                            key={item.title}
+                            className="process_card"
 
-                        <h3>{item.title}</h3>
-                        <p>{item.desc}</p>
+                            initial={
+                                shouldReduceMotion
+                                    ? false
+                                    : { opacity: 0, y: 35 }
+                            }
 
-                    </motion.div>
-                ))}
+                            whileInView={{
+                                opacity: 1,
+                                y: 0,
+                            }}
+
+                            transition={{
+                                duration: shouldReduceMotion ? 0 : 0.5,
+                                delay: shouldReduceMotion ? 0 : index * 0.08,
+                            }}
+
+                            viewport={{
+                                once: true,
+                                amount: 0.15,
+                            }}
+
+                            whileHover={
+                                shouldReduceMotion
+                                    ? undefined
+                                    : { y: -8 }
+                            }
+                        >
+
+                            <div className="process_icon">
+                                <Icon aria-hidden="true" />
+                            </div>
+
+                            <h3>{item.title}</h3>
+
+                            <p>{item.desc}</p>
+
+                        </motion.article>
+                    );
+                })}
 
             </div>
 

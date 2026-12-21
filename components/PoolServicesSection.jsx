@@ -1,175 +1,200 @@
-"use client";
-
-import "@/styles/PoolServicesSection.css";
-
-
-
-
-import {
-  Container,
-  Typography,
-  Grid,
-  Box,
-  Card,
-  CardContent,
-  Button,
-} from "@mui/material";
-
-import { motion } from "framer-motion";
 import Link from "next/link";
-/* ================= SERVICES ================= */
+import "@/styles/PoolServicesSection.css";
 
 const services = [
   {
-    title: "Pool Construction",
-    desc: "Professional swimming pool construction in Karachi for homes, villas & commercial projects.",
-    img: "https://poolservicesimages.s3.ap-southeast-2.amazonaws.com/pool-construction.webp",
+    number: "01",
+    title: "Swimming Pool Construction in Karachi",
+    description:
+      "Complete swimming pool construction in Karachi, including design, structural work, waterproofing, plumbing and professional installation for residential and commercial properties.",
+    image:
+      "https://poolservicesimages.s3.ap-southeast-2.amazonaws.com/pool-construction.webp",
+    alt: "Swimming pool construction project by Pool Captain in Karachi",
+    href: "/pool-services/pool-construction",
   },
   {
-    title: "Filtration System",
-    desc: "Complete swimming pool FIltration sytem installation with modern engineering.",
-    img: "https://poolservicesimages.s3.ap-southeast-2.amazonaws.com/filtration-system-installation.webp",
+    number: "02",
+    title: "Swimming Pool Filtration Systems",
+    description:
+      "Reliable pool filtration solutions, including sand filters, circulation pumps, piping and filtration plant installation for clean and properly circulated pool water.",
+    image:
+      "https://poolservicesimages.s3.ap-southeast-2.amazonaws.com/filtration-system-installation.webp",
+    alt: "Swimming pool filtration system and sand filter installation",
+    href: "/pool-services/pool-filtration",
   },
   {
-    title: "Pool Repair & Renovation ",
-    desc: "Leak fixing, crack repair & structural restoration for all pool types.",
-    img: "https://poolservicesimages.s3.ap-southeast-2.amazonaws.com/pool-repair.webp",
+    number: "03",
+    title: "Swimming Pool Repair & Renovation",
+    description:
+      "Swimming pool repair and renovation services, including plumbing repairs, leakage solutions, waterproofing, tile replacement and equipment restoration.",
+    image:
+      "https://poolservicesimages.s3.ap-southeast-2.amazonaws.com/pool-repair.webp",
+    alt: "Swimming pool repair and renovation work",
+    href: "/pool-services/pool-repair",
   },
   {
-    title: "Pool Maintenance",
-    desc: "Swimming pool Cleaning and maintenance, water testing, chemical treatment & cleaning service.",
-    img: "https://poolservicesimages.s3.ap-southeast-2.amazonaws.com/pool-maintenance-2.webp",
+    number: "04",
+    title: "Swimming Pool Maintenance in Karachi",
+    description:
+      "Professional pool maintenance in Karachi, covering cleaning, vacuuming, water testing, chemical balancing, algae removal and filtration system inspection.",
+    image:
+      "https://poolservicesimages.s3.ap-southeast-2.amazonaws.com/pool-maintenance-2.webp",
+    alt: "Professional swimming pool cleaning and maintenance",
+    href: "/pool-services/pool-maintenance",
   },
   {
-    title: "Pool Equipment Supply",
-    desc: "High-quality pool pumps, pool filters & pool cleaning accessories supply.",
-    img: "https://poolservicesimages.s3.ap-southeast-2.amazonaws.com/poolequipmentsupply.webp",
+    number: "05",
+    title: "Swimming Pool Equipment Supply in Karachi",
+    description:
+      "Supply and installation of swimming pool pumps, filters, cleaning accessories, underwater lights and essential equipment for residential and commercial pools.",
+    image:
+      "https://poolservicesimages.s3.ap-southeast-2.amazonaws.com/poolequipmentsupply.webp",
+    alt: "Swimming pool pumps, filters and equipment supplied by Pool Captain",
+    href: "/swimming-pool-products",
   },
-
- 
 ];
+
+const servicesSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Swimming Pool Services by Pool Captain",
+  description:
+    "Swimming pool construction, filtration, repair, maintenance and equipment supply services in Karachi, Pakistan.",
+  itemListElement: services.map((service, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: service.title,
+    url: `https://poolcaptain.pk${service.href}`,
+  })),
+};
 
 export default function PoolServicesSection() {
   return (
-    <Box className="poolWrapper">
+    <section
+      className="pool-services-section"
+      aria-labelledby="pool-services-heading"
+    >
+      <div className="pool-services-container">
 
-      {/* BACKGROUND BLUR */}
-      <Box className="blurCircleOne" />
-      <Box className="blurCircleTwo" />
+        {/* SECTION INTRO */}
+        <div className="pool-services-intro">
+          <span className="pool-services-eyebrow">
+            OUR EXPERTISE
+          </span>
 
-      <Container maxWidth="xl">
-
-        {/* ================= INTRO ================= */}
-
-        <Box className="introSection">
-
-          <h6 className="miniTag">
-            PREMIUM SWIMMING POOL SERVICES
-          </h6>
-
-          <h1 className="mainTitle">
-            Pool Captain Swimming Pool Construction || Maintenance || Installation Services in Karachi
-          </h1>
-
-          <Typography className="subText">
-            Pool Captain provides complete
-            <b>
-              {" "}pool construction, pool installation, pool repair,swimming pool maintenance,
-              filtration systems, pumps, chemicals & equipment supply{" "}
-            </b>
-            with modern engineering and luxury finishing for residential
-            and commercial swimming pools across Pakistan.
-          </Typography>
-
-        </Box>
-
-        {/* ================= SECTION HEADER ================= */}
-
-        <Box className="sectionHeader">
-
-          <h2 className="sectionTitle">
-            Our Swimming Pool Services
+          <h2 id="pool-services-heading">
+            Swimming Pool Construction &amp; Services in Karachi
           </h2>
 
-          <Typography className="sectionSubtitle">
-            Luxury pool solutions with premium engineering & modern technology
-          </Typography>
+          <span
+            className="pool-services-divider"
+            aria-hidden="true"
+          />
 
-        </Box>
+          <p>
+            Pool Captain provides professional swimming pool construction,
+            maintenance, repair and equipment solutions in Karachi. From
+            complete pool installations to filtration systems and routine
+            maintenance, we deliver practical solutions for residential and
+            commercial swimming pools.
+          </p>
+        </div>
 
-        {/* ================= CARDS ================= */}
+        {/* SERVICES */}
+        <div className="pool-services-content">
 
-        <Grid container spacing={4}>
+          <div className="pool-services-subheading">
+            <div>
+              <span className="pool-services-small-label">
+                WHAT WE DO
+              </span>
 
-          {services.map((item, i) => (
+              <h3>Our Swimming Pool Services</h3>
+            </div>
 
-            <Grid xs={12} sm={6} md={4} lg={3} key={i}>
+            <p>
+              Complete swimming pool solutions, supported by technical
+              expertise and professional workmanship.
+            </p>
+          </div>
 
-              <motion.div
-                whileHover={{ y: -10 }}
-                transition={{ duration: 0.3 }}
-                className="cardMotion"
+          {/* SERVICE CARDS */}
+          <div className="pool-services-grid">
+            {services.map((service) => (
+              <article
+                className="pool-service-card"
+                key={service.number}
               >
-
-                <Card
-                  className="serviceCard"
-                  style={{ backgroundImage: `url(${item.img})` }}
+                <Link
+                  href={service.href}
+                  className="pool-service-image-link"
+                  aria-label={`Explore ${service.title}`}
                 >
+                  <div className="pool-service-image-wrapper">
+                    <img
+                      src={service.image}
+                      alt={service.alt}
+                      width="900"
+                      height="650"
+                      loading="lazy"
+                      decoding="async"
+                    />
 
-                  {/* TOP GLASS */}
-                  <Box className="glassEffect" />
+                    <span className="pool-service-number">
+                      {service.number}
+                    </span>
+                  </div>
+                </Link>
 
-                  {/* DARK OVERLAY */}
-                  <Box className="overlay" />
+                <div className="pool-service-card-content">
 
-                  {/* CONTENT */}
-                  <CardContent className="cardContent">
-
-                    <Box className="serviceNumber">
-                      0{i + 1}
-                    </Box>
-
-                    <Typography className="cardTitle">
-                      {item.title}
-                    </Typography>
-
-                    <Typography className="cardDesc">
-                      {item.desc}
-                    </Typography>
-
-                    <Link href="/contact" passHref>
-                      <Button className="cardBtn">
-                        Request Service
-                      </Button>
+                  <h4>
+                    <Link href={service.href}>
+                      {service.title}
                     </Link>
+                  </h4>
 
-                  </CardContent>
+                  <p>{service.description}</p>
 
-                </Card>
+                  <Link
+                    href={service.href}
+                    className="pool-service-link"
+                    aria-label={`Explore ${service.title}`}
+                  >
+                    Explore Service
+                    <span aria-hidden="true">→</span>
+                  </Link>
 
-              </motion.div>
+                </div>
+              </article>
+            ))}
+          </div>
 
-            </Grid>
-          ))}
+          {/* ALL SERVICES CTA */}
+          <div className="pool-services-footer">
+            <p>
+              Looking for a complete swimming pool solution?
+            </p>
 
-        </Grid>
-
-        {/* ================= VIEW ALL BUTTON ================= */}
-
-        <Box className="viewAllWrapper">
-
-          <Link href="/pool-services">
-
-            <Button className="viewAllBtn">
+            <Link
+              href="/pool-services"
+              className="pool-services-main-button"
+            >
               View All Services
-            </Button>
+              <span aria-hidden="true">→</span>
+            </Link>
+          </div>
 
-          </Link>
+        </div>
+      </div>
 
-        </Box>
-
-      </Container>
-
-    </Box>
+      {/* STRUCTURED DATA */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(servicesSchema).replace(/</g, "\\u003c"),
+        }}
+      />
+    </section>
   );
 }

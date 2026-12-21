@@ -1,8 +1,11 @@
+
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+
 import "@/styles/testimonials.css";
+
 import { FaStar, FaQuoteLeft } from "react-icons/fa";
 
 const testimonials = [
@@ -33,51 +36,112 @@ const testimonials = [
 ];
 
 export default function Testimonials() {
+
+    const shouldReduceMotion = useReducedMotion();
+
     return (
-        <section className="testimonials_section">
+        <section
+            className="testimonials_section"
+            aria-labelledby="testimonials-title"
+        >
 
             {/* HEADER */}
+
             <div className="testimonials_header">
-                <h2 className="what_our_clientSays_title">What Our Clients Say</h2>
-                <p className="what_our_clientSays_desc" >
-                    We are thrilled to share some heartwarming testimonial straight from the mouths of our satisfied clients.
+
+                <h2
+                    className="what_our_clientSays_title"
+                    id="testimonials-title"
+                >
+                    What Our Clients Say
+                </h2>
+
+                <p className="what_our_clientSays_desc">
+                    We are thrilled to share some heartwarming testimonial
+                    straight from the mouths of our satisfied clients.
                 </p>
+
             </div>
 
-            {/* GRID */}
+            {/* TESTIMONIAL GRID */}
+
             <div className="testimonials_grid">
 
                 {testimonials.map((item, index) => (
-                    <motion.div
-                        key={index}
+
+                    <motion.article
+                        key={item.name}
                         className="testimonial_card"
-                        initial={{ opacity: 0, y: 50 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5, delay: index * 0.1 }}
-                        viewport={{ once: true }}
-                        whileHover={{ y: -8 }}
+
+                        initial={
+                            shouldReduceMotion
+                                ? false
+                                : { opacity: 0, y: 35 }
+                        }
+
+                        whileInView={{
+                            opacity: 1,
+                            y: 0,
+                        }}
+
+                        transition={{
+                            duration: shouldReduceMotion ? 0 : 0.5,
+                            delay: shouldReduceMotion ? 0 : index * 0.08,
+                        }}
+
+                        viewport={{
+                            once: true,
+                            amount: 0.15,
+                        }}
+
+                        whileHover={
+                            shouldReduceMotion
+                                ? undefined
+                                : { y: -8 }
+                        }
                     >
 
-                        <div className="quote_icon">
+                        {/* QUOTE ICON */}
+
+                        <div className="quote_icon" aria-hidden="true">
                             <FaQuoteLeft />
                         </div>
+
+                        {/* TESTIMONIAL */}
 
                         <p className="testimonial_text">
                             {item.text}
                         </p>
 
-                        <div className="rating">
-                            {Array.from({ length: item.rating }).map((_, i) => (
-                                <FaStar key={i} />
-                            ))}
+                        {/* STAR RATING */}
+
+                        <div
+                            className="rating"
+                            role="img"
+                            aria-label={`${item.rating} out of 5 stars`}
+                        >
+
+                            {Array.from(
+                                { length: item.rating },
+                                (_, i) => (
+                                    <FaStar key={i} aria-hidden="true" />
+                                )
+                            )}
+
                         </div>
+
+                        {/* CLIENT INFORMATION */}
 
                         <div className="client_info">
-                            <h4>{item.name}</h4>
+
+                            <h3>{item.name}</h3>
+
                             <span>{item.role}</span>
+
                         </div>
 
-                    </motion.div>
+                    </motion.article>
+
                 ))}
 
             </div>

@@ -164,7 +164,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Main 26th street Phase-5 DHa, Karachi.
+                Near Toyota showroom, Shah Rasool Colony Clifton, Karachi, 75500
               </a>
             </div>
 

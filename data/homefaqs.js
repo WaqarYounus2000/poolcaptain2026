@@ -40,6 +40,11 @@ export const homefaqs = [
     answer:
       "Yes, we provide complete pool repair services including leak detection, plumbing repair, pump fixing, tile repair, and structural restoration.",
   },
+  {
+    question: "Do you offer swimming pool repair services?",
+    answer:
+      "Yes, we provide complete pool repair services including leak detection, plumbing repair, pump fixing, tile repair, and structural restoration.",
+  },
 
   
 ];

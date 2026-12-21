@@ -3,11 +3,9 @@
 import "../styles/BeforeAfterGallery.css";
 
 import Image from "next/image";
-
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 import { Swiper, SwiperSlide } from "swiper/react";
-
 import { Autoplay, Pagination, Navigation } from "swiper/modules";
 
 import "swiper/css";
@@ -23,149 +21,207 @@ import {
 import { projectGalleryData } from "@/data/projectGalleryData";
 
 export default function BeforeAfterGallery() {
-  return (
-    <section className="project_gallery_section">
+  const shouldReduceMotion = useReducedMotion();
 
+  return (
+    <section
+      className="project_gallery_section"
+      aria-labelledby="project-gallery-heading"
+    >
       <div className="project_gallery_container">
 
-        {/* HEADING */}
+        {/* SECTION HEADING */}
         <motion.div
           className="project_gallery_heading"
-          initial={{ opacity: 0, y: 60 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
+          initial={
+            shouldReduceMotion
+              ? false
+              : {
+                  opacity: 0,
+                  y: 30,
+                }
+          }
+          whileInView={{
+            opacity: 1,
+            y: 0,
+          }}
+          transition={{
+            duration: shouldReduceMotion ? 0 : 0.7,
+          }}
+          viewport={{
+            once: true,
+            amount: 0.2,
+          }}
         >
-
           <span className="gallery_tag">
-            Premium Pool Projects
+            Pool Captain Projects
           </span>
 
-          <h2>
+          <h2 id="project-gallery-heading">
             Swimming Pool Construction & Renovation Projects Across Pakistan
           </h2>
 
           <p>
-            Explore our swimming pool construction, pool renovation,
-            spa engineering and luxury wellness projects completed
-            across Karachi and Pakistan for residential, commercial
-            and resort developments.
+            Explore swimming pool construction, renovation, spa engineering
+            and pool development projects completed for residential,
+            commercial and resort properties across Karachi and Pakistan.
+            Discover our approach to pool design, installation and
+            long-term performance.
           </p>
-
         </motion.div>
 
-        {/* PROJECTS */}
+        {/* PROJECT LIST */}
         <div className="project_gallery_grid">
 
           {projectGalleryData.map((project, index) => (
 
-            <motion.div
+            <motion.article
               key={project.id}
               className="project_gallery_card"
-              initial={{ opacity: 0, y: 80 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.7,
-                delay: index * 0.15,
+              initial={
+                shouldReduceMotion
+                  ? false
+                  : {
+                      opacity: 0,
+                      y: 35,
+                    }
+              }
+              whileInView={{
+                opacity: 1,
+                y: 0,
               }}
-              viewport={{ once: true }}
+              transition={{
+                duration: shouldReduceMotion ? 0 : 0.6,
+                delay: shouldReduceMotion ? 0 : Math.min(index * 0.08, 0.4),
+              }}
+              viewport={{
+                once: true,
+                amount: 0.1,
+              }}
+              itemScope
+              itemType="https://schema.org/CreativeWork"
             >
 
-              {/* IMAGE SLIDER */}
+              {/* PROJECT IMAGE SLIDER */}
               <div className="project_slider_wrapper">
 
-                <Swiper
-                  modules={[Autoplay, Pagination, Navigation]}
-                  autoplay={{
-                    delay: 3500,
-                    disableOnInteraction: false,
-                  }}
-                  pagination={{ clickable: true }}
-                  navigation
-                  loop={true}
-                  className="project_swiper"
-                >
+                {project.images?.length > 0 && (
 
-                  {project.images.map((img, i) => (
+                  <Swiper
+                    modules={[
+                      Autoplay,
+                      Pagination,
+                      Navigation,
+                    ]}
+                    autoplay={
+                      shouldReduceMotion || project.images.length < 2
+                        ? false
+                        : {
+                            delay: 4500,
+                            disableOnInteraction: false,
+                            pauseOnMouseEnter: true,
+                          }
+                    }
+                    pagination={
+                      project.images.length > 1
+                        ? { clickable: true }
+                        : false
+                    }
+                    navigation={project.images.length > 1}
+                    loop={project.images.length > 1}
+                    className="project_swiper"
+                    aria-label={`${project.title} project photographs`}
+                  >
 
-                    <SwiperSlide key={i}>
+                    {project.images.map((img, i) => (
 
-                      <div className="project_image_box">
+                      <SwiperSlide key={`${project.id}-${i}`}>
 
-                        <Image
-                          src={img}
-                          alt={project.title}
-                          fill
-                          sizes="(max-width:768px) 100vw, 50vw"
-                          unoptimized
-                          style={{
-                            objectFit: "cover",
-                          }}
-                        />
+                        <div className="project_image_box">
 
-                      </div>
+                          <Image
+                            src={img}
+                            alt={`${project.title} - ${project.category} project in ${project.location}, Pakistan`}
+                            fill
+                            sizes="(max-width: 600px) 100vw, (max-width: 992px) 90vw, 650px"
+                            unoptimized
+                            loading="lazy"
+                            style={{
+                              objectFit: "cover",
+                            }}
+                          />
 
-                    </SwiperSlide>
+                        </div>
 
-                  ))}
+                      </SwiperSlide>
 
-                </Swiper>
+                    ))}
+
+                  </Swiper>
+
+                )}
 
               </div>
 
-              {/* CONTENT */}
+              {/* PROJECT DETAILS */}
               <div className="project_gallery_content">
 
                 <div className="project_category">
-                  <FaSwimmingPool />
-                  {project.category}
+                  <FaSwimmingPool aria-hidden="true" />
+                  <span>{project.category}</span>
                 </div>
 
-                <h3>
+                <h3 itemProp="name">
                   {project.title}
                 </h3>
 
-                <div className="project_location">
+                <div
+                  className="project_location"
+                  itemProp="contentLocation"
+                  itemScope
+                  itemType="https://schema.org/Place"
+                >
+                  <FaMapMarkerAlt aria-hidden="true" />
 
-                  <FaMapMarkerAlt />
-
-                  <span>
+                  <span itemProp="name">
                     {project.location}
                   </span>
-
                 </div>
 
-                <p>
+                <p itemProp="description">
                   {project.description}
                 </p>
 
-                {/* FEATURES */}
-                <div className="project_features">
+                {/* PROJECT FEATURES */}
+                {project.features?.length > 0 && (
 
-                  {project.features.map((feature, i) => (
+                  <ul className="project_features">
 
-                    <span key={i}>
+                    {project.features.map((feature, i) => (
 
-                      <FaCheckCircle />
+                      <li key={`${project.id}-feature-${i}`}>
 
-                      {feature}
+                        <FaCheckCircle aria-hidden="true" />
 
-                    </span>
+                        <span>{feature}</span>
 
-                  ))}
+                      </li>
 
-                </div>
+                    ))}
+
+                  </ul>
+
+                )}
 
               </div>
 
-            </motion.div>
+            </motion.article>
 
           ))}
 
         </div>
 
       </div>
-
     </section>
   );
 }

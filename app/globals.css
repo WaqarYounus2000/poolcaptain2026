@@ -1,32 +1,134 @@
+
+/* =========================================
+   GLOBAL RESET
+========================================= */
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+/* =========================================
+   GLOBAL FONT & COLORS
+========================================= */
+
+:root {
+  --font-primary: "Manrope", sans-serif;
+
+  --color-primary: #0a4d68;
+  --color-accent: #00b4d8;
+  --color-dark: #001628;
+  --color-background: #f5f7fa;
+  --color-text: #222222;
+}
+
+/* =========================================
+   GLOBAL TYPOGRAPHY
+========================================= */
 
 html,
 body {
-  scroll-behavior: smooth;
-  overflow-x: hidden;
   width: 100%;
-  font-family: Arial, Helvetica, sans-serif;
-  background: #f5f7fa;
-  color: #222;
+  font-family: var(--font-primary), sans-serif;
+
+  overflow-x: hidden;
+
+  background: var(--color-background);
+  color: var(--color-text);
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+
+/* Apply font to ALL elements and components */
+body,
+body *,
+body *::before,
+body *::after {
+  font-family: var(--font-primary), sans-serif;
+}
+
+/* =========================================
+   HEADINGS
+========================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+/* =========================================
+   LINKS
+========================================= */
 
 a {
   text-decoration: none;
 }
 
+/* =========================================
+   BUTTONS & FORMS
+========================================= */
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* =========================================
+   GLOBAL SECTION
+========================================= */
+
 .section {
   padding: 80px 7%;
 }
+
+/* =========================================
+   SECTION TITLE
+========================================= */
 
 .section-title {
   text-align: center;
   font-size: 40px;
   margin-bottom: 50px;
-  font-weight: bold;
-  color: #0a4d68;
+  font-weight: 800;
+  color: var(--color-primary);
+  letter-spacing: -0.8px;
+  line-height: 1.2;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+  .section {
+    padding: 60px 5%;
+  }
+
+  .section-title {
+    font-size: 32px;
+    margin-bottom: 35px;
+  }
+}
+
+@media (max-width: 480px) {
+  .section {
+    padding: 45px 5%;
+  }
+
+  .section-title {
+    font-size: 27px;
+  }
 }
