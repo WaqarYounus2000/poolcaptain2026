@@ -1,346 +1,983 @@
+
+/* =====================================================
+   POOL CAPTAIN - PREMIUM CLASSIC GALLERY
+===================================================== */
+
 .galleryPage {
+  --navy: #001c30;
+  --navy-light: #073b56;
+  --cyan: #00b4d8;
+  --blue: #0077b6;
+  --text: #233746;
+  --muted: #72818c;
+  --border: #e5ebef;
+  --white: #ffffff;
+
   min-height: 100vh;
-  padding: 40px 20px;
-  background:
-    radial-gradient(circle at top left, rgba(0,212,255,0.15), transparent 30%),
-    radial-gradient(circle at bottom right, rgba(124,77,255,0.12), transparent 30%),
-    #050816;
-  color: white;
+  width: 100%;
+  overflow: hidden;
+
+  padding: 40px 0 0;
+
+  background: #f7f9fb;
+  color: var(--text);
+
+  font-family: var(--font-primary), sans-serif;
 }
 
-/* HERO */
+.galleryPage * {
+  box-sizing: border-box;
+  font-family: var(--font-primary), sans-serif;
+}
+
+/* =====================================================
+   HERO
+===================================================== */
+
 .galleryHero {
+  position: relative;
+
+  min-height: 440px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 80px 7%;
+
+  overflow: hidden;
+
   text-align: center;
-  max-width: 1000px;
-  margin: auto;
-  margin-bottom: 60px;
+
+  background:
+    radial-gradient(
+      circle at 85% 45%,
+      rgba(0, 180, 216, 0.17),
+      transparent 34%
+    ),
+    linear-gradient(
+      120deg,
+      #001628,
+      #073b56 70%,
+      #07506d
+    );
 }
 
 .heroBadge {
-  display: inline-block;
-  padding: 10px 18px;
-  border-radius: 999px;
-  background: rgba(0,212,255,0.12);
-  border: 1px solid rgba(0,212,255,0.25);
-  color: #7fe9ff;
-  margin-bottom: 24px;
+  display: inline-flex;
+  align-items: center;
+
+  padding: 11px 20px;
+
+  margin-bottom: 25px;
+
+  background: rgba(0, 180, 216, 0.12);
+
+  border: 1px solid rgba(0, 180, 216, 0.3);
+
+  color: #9beafa;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  letter-spacing: 1.5px;
 }
 
 .galleryHero h1 {
-  font-size: 64px;
-  font-weight: 900;
-  margin-bottom: 20px;
+  max-width: 900px;
+
+  margin: 0 auto 22px;
+
+  color: white;
+
+  font-size: clamp(38px, 5vw, 64px);
+  font-weight: 800;
+
+  letter-spacing: -2px;
+  line-height: 1.15;
 }
 
 .galleryHero h1 span {
-  background: linear-gradient(90deg, #00d4ff, #7c4dff);
+  display: inline-block;
+
+  background: linear-gradient(
+    90deg,
+    #00b4d8,
+    #8ce6f4
+  );
+
   -webkit-background-clip: text;
+  background-clip: text;
+
   -webkit-text-fill-color: transparent;
 }
 
 .galleryHero p {
+  max-width: 680px;
+
+  margin: auto;
+
+  color: rgba(255, 255, 255, 0.75);
+
+  font-size: 15px;
   line-height: 1.9;
-  color: rgba(255,255,255,0.7);
 }
 
-/* GRID */
-.galleryGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 24px;
-}
+/* =====================================================
+   GALLERY SECTION
+===================================================== */
 
-/* CARD */
-.galleryCard {
-  position: relative;
-  overflow: hidden;
-  border-radius: 24px;
-  height: 320px;
-  cursor: pointer;
-  transition: 0.3s;
-  box-shadow: 0 20px 50px rgba(0,0,0,0.45);
-}
-
-.galleryCard:hover {
-  transform: translateY(-6px);
-}
-
-/* IMAGE WRAPPER */
-.imageWrapper {
-  position: relative;
+.gallerySection {
   width: 100%;
-  height: 100%;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  max-width: 1500px;
+
+  margin: auto;
+
+  padding: 85px 7% 110px;
 }
 
-/* MEDIA */
-.galleryImg {
-  object-fit: contain;
-  width: 100%;
-  height: 100%;
-  padding: 10px;
-  position: relative;
-  z-index: 1;
-}
+/* =====================================================
+   SECTION HEADING
+===================================================== */
 
-/* =========================
-   WATERMARK (GRID + VIDEO)
-========================= */
-.watermarkOverlay {
-  position: absolute;
-  inset: 0;
-  z-index: 10;
-  pointer-events: none;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  opacity: 0.25;
-}
-
-.watermarkOverlay img {
-  width: 270px;
-  height: auto;
-  filter: drop-shadow(0 0 8px rgba(0,0,0,0.6));
-}
-
-/* OVERLAY */
-.overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+.sectionHeading {
   display: flex;
   align-items: flex-end;
-  justify-content: center;
+  justify-content: space-between;
+
+  gap: 25px;
+
+  margin-bottom: 40px;
+
   padding-bottom: 25px;
-  opacity: 0;
-  transition: 0.3s;
+
+  border-bottom: 1px solid var(--border);
 }
 
-.galleryCard:hover .overlay {
-  opacity: 1;
+.sectionEyebrow {
+  display: block;
+
+  margin-bottom: 12px;
+
+  color: var(--blue);
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 2.5px;
 }
 
-/* LIGHTBOX */
-.lightbox {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.92);
+.sectionHeading h2 {
+  color: var(--navy);
+
+  font-size: clamp(30px, 4vw, 43px);
+  font-weight: 800;
+
+  letter-spacing: -1.5px;
+  line-height: 1.2;
+}
+
+.sectionHeading h2 span {
+  color: var(--blue);
+}
+
+.sectionHeading p {
+  max-width: 550px;
+
+  margin-top: 12px;
+
+  color: var(--muted);
+
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.mediaCount {
   display: flex;
   align-items: center;
-  justify-content: center;
-  z-index: 9999;
-}
 
-.lightboxBox {
-  width: 90vw;
-  height: 90vh;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* MEDIA LIGHTBOX */
-.lightboxImg,
-.lightboxVideo {
-  object-fit: contain;
-  width: 100%;
-  height: 100%;
-  position: relative;
-  z-index: 1;
-}
-
-/* =========================
-   LIGHTBOX WATERMARK
-========================= */
-.lightboxWatermark {
-  opacity: 0.12;
-  z-index: 20;
-}
-
-.lightboxWatermark img {
-  width: 280px;
-  filter: drop-shadow(0 0 12px rgba(0,0,0,0.8));
-}
-
-/* CONTROLS */
-.mediaControls {
-  position: absolute;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
   gap: 10px;
-  z-index: 999;
+
+  flex-shrink: 0;
+
+  padding: 12px 17px;
+
+  background: white;
+
+  border: 1px solid var(--border);
+
+  color: var(--navy);
+
+  font-size: 12px;
+  font-weight: 800;
 }
 
-.mediaControls button {
-  background: rgba(0,0,0,0.6);
-  color: white;
-  border: 1px solid rgba(255,255,255,0.15);
-  padding: 10px 12px;
-  border-radius: 10px;
-  cursor: pointer;
+.mediaCount svg {
+  color: var(--cyan);
   font-size: 16px;
 }
 
-.mediaControls button:hover {
-  background: rgba(0,212,255,0.25);
+/* =====================================================
+   GALLERY GRID
+===================================================== */
+
+.galleryGrid,
+.loaderGrid {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 24px;
 }
 
-/* MOBILE */
-@media (max-width: 768px) {
-  .galleryHero h1 {
-    font-size: 38px;
-  }
+/* =====================================================
+   GALLERY CARD
+===================================================== */
 
-  .galleryGrid {
-    grid-template-columns: 1fr;
-  }
+.galleryCard {
+  position: relative;
 
-  .galleryCard {
-    height: 240px;
-  }
+  display: block;
 
-  .lightboxBox {
-    width: 95vw;
-    height: 80vh;
-  }
+  width: 100%;
+  min-width: 0;
 
-  .watermarkOverlay img {
-    width: 270px;
-  }
+  height: 320px;
 
-  .lightboxWatermark img {
-    width: 180px;
-  }
+  padding: 0;
+
+  border: 1px solid rgba(0, 28, 48, 0.08);
+
+  background: #e8eef2;
+
+  cursor: pointer;
+
+  overflow: hidden;
+
+  text-align: left;
+
+  box-shadow:
+    0 5px 18px rgba(0, 22, 40, 0.055);
+
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
 }
 
+.galleryCard:hover {
+  transform: translateY(-5px);
+
+  box-shadow:
+    0 15px 35px rgba(0, 22, 40, 0.14);
+}
+
+/* =====================================================
+   IMAGE WRAPPER
+===================================================== */
 
 .imageWrapper {
   position: relative;
+
   width: 100%;
   height: 100%;
-  overflow: hidden;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
+  overflow: hidden;
+
+  background: #e8eef2;
 }
 
-/* MEDIA (NO IMPACT ON CONTROLS) */
+/* =====================================================
+   GALLERY IMAGE / VIDEO
+===================================================== */
+
 .galleryImg {
-  object-fit: contain;
+  position: absolute !important;
+
+  inset: 0;
+
   width: 100%;
   height: 100%;
+
+  object-fit: contain;
+
   padding: 10px;
+
+  z-index: 1;
+
+  transition: transform 0.65s ease;
+}
+
+.galleryCard:hover .galleryImg {
+  transform: scale(1.045);
+}
+
+/* =====================================================
+   WATERMARK - GALLERY
+===================================================== */
+
+.watermarkOverlay {
+  position: absolute;
+
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 10;
+
+  pointer-events: none;
+
+  opacity: 0.23;
+}
+
+.watermarkLogo {
+  width: 270px;
+  height: auto;
+
+  object-fit: contain;
+
+  filter:
+    drop-shadow(0 0 8px rgba(0, 0, 0, 0.5));
+}
+
+/* =====================================================
+   VIDEO INDICATOR
+===================================================== */
+
+.videoIndicator {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transform: translate(-50%, -50%);
+
+  background: rgba(0, 28, 48, 0.75);
+
+  border: 1px solid rgba(255, 255, 255, 0.45);
+
+  border-radius: 50%;
+
+  color: white;
+
+  font-size: 15px;
+
+  z-index: 12;
+
+  pointer-events: none;
+}
+
+/* =====================================================
+   CARD OVERLAY
+===================================================== */
+
+.cardOverlay {
+  position: absolute;
+
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  background: rgba(0, 28, 48, 0.7);
+
+  color: white;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  letter-spacing: 2px;
+
+  opacity: 0;
+
+  transition: opacity 0.35s ease;
+
+  z-index: 15;
+}
+
+.cardOverlay svg {
+  color: var(--cyan);
+}
+
+.galleryCard:hover .cardOverlay,
+.galleryCard:focus-visible .cardOverlay {
+  opacity: 1;
+}
+
+/* =====================================================
+   LOADING SKELETON
+===================================================== */
+
+.skeletonCard {
+  width: 100%;
+  height: 320px;
+
+  background: linear-gradient(
+    100deg,
+    #e8edf1 25%,
+    #f5f7f9 45%,
+    #e8edf1 65%
+  );
+
+  background-size: 200% 100%;
+
+  animation: skeletonLoading 1.5s infinite;
+}
+
+@keyframes skeletonLoading {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: -100% 0;
+  }
+}
+
+/* =====================================================
+   EMPTY STATE
+===================================================== */
+
+.emptyState {
+  min-height: 300px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 40px;
+
+  background: white;
+
+  border: 1px solid var(--border);
+
+  text-align: center;
+}
+
+.emptyState > svg {
+  margin-bottom: 20px;
+
+  color: var(--cyan);
+
+  font-size: 38px;
+}
+
+.emptyState h3 {
+  color: var(--navy);
+
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.emptyState p {
+  margin-top: 12px;
+
+  color: var(--muted);
+
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* =====================================================
+   LIGHTBOX
+===================================================== */
+
+.lightbox {
+  position: fixed;
+
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 30px;
+
+  background: rgba(0, 12, 23, 0.96);
+
+  z-index: 100000;
+
+  animation: lightboxFade 0.25s ease;
+}
+
+@keyframes lightboxFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.lightboxBox {
   position: relative;
+
+  width: 90vw;
+  height: 90vh;
+
+  max-width: 1300px;
+  max-height: 850px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  background: #071b2a;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  box-shadow:
+    0 25px 80px rgba(0, 0, 0, 0.4);
+}
+
+/* =====================================================
+   LIGHTBOX MEDIA
+===================================================== */
+
+.lightboxImg,
+.lightboxVideo {
+  position: absolute !important;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
   z-index: 1;
 }
 
-/* =========================
-   WATERMARK (GRID + VIDEO)
-========================= */
-.watermarkOverlay {
-  position: absolute;
-  inset: 0;
-  z-index: 10;
-  pointer-events: none;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  opacity: 0.25;
+.lightboxImg {
+  padding: 35px;
 }
 
-.watermarkOverlay img {
-  width: 270px;
-  height: auto;
-  filter: drop-shadow(0 0 8px rgba(0,0,0,0.6));
+.lightboxVideo {
+  background: #071b2a;
 }
 
-/* =========================
+/* =====================================================
    LIGHTBOX WATERMARK
-========================= */
+===================================================== */
+
 .lightboxWatermark {
   position: absolute;
+
   inset: 0;
-  z-index: 20;
-  pointer-events: none;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  opacity: 0.25;
+  z-index: 20;
+
+  pointer-events: none;
+
+  opacity: 0.12;
 }
 
 .lightboxWatermark img {
   width: 500px;
-  filter: drop-shadow(0 0 12px rgba(0,0,0,0.8));
+  max-width: 65%;
+
+  height: auto;
+
+  object-fit: contain;
+
+  filter:
+    drop-shadow(0 0 12px rgba(0, 0, 0, 0.8));
 }
 
-/* LIGHTBOX STACK FIX (DO NOT TOUCH CONTROLS) */
-.lightboxBox {
-  position: relative;
+/* =====================================================
+   CLOSE BUTTON
+===================================================== */
+
+.lightboxClose {
+  position: absolute;
+
+  top: 20px;
+  right: 20px;
+
+  width: 45px;
+  height: 45px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(255, 255, 255, 0.12);
+
+  border: 1px solid rgba(255, 255, 255, 0.22);
+
+  color: white;
+
+  font-size: 17px;
+
+  cursor: pointer;
+
+  z-index: 50;
+
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
 }
 
-/* IMPORTANT: MEDIA stays below controls */
-.lightboxImg,
-.lightboxVideo {
-  position: relative;
-  z-index: 1;
+.lightboxClose:hover {
+  background: var(--blue);
+
+  transform: rotate(90deg);
 }
 
-/* =========================
-   MOBILE SAFE
-========================= */
+/* =====================================================
+   LIGHTBOX NAVIGATION
+===================================================== */
+
+.lightboxNav {
+  position: absolute;
+
+  top: 50%;
+
+  width: 49px;
+  height: 49px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transform: translateY(-50%);
+
+  background: rgba(255, 255, 255, 0.13);
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  color: white;
+
+  font-size: 17px;
+
+  cursor: pointer;
+
+  z-index: 50;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.lightboxNav:hover {
+  background: var(--cyan);
+
+  color: var(--navy);
+}
+
+.lightboxPrev {
+  left: 20px;
+}
+
+.lightboxNext {
+  right: 20px;
+}
+
+/* =====================================================
+   MEDIA CONTROLS
+===================================================== */
+
+.mediaControls {
+  position: absolute;
+
+  bottom: 20px;
+  left: 50%;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  transform: translateX(-50%);
+
+  padding: 9px 13px;
+
+  background: rgba(0, 20, 34, 0.85);
+
+  border: 1px solid rgba(255, 255, 255, 0.17);
+
+  z-index: 60;
+}
+
+.mediaControls button {
+  width: 39px;
+  height: 39px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: transparent;
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  color: white;
+
+  font-size: 14px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.mediaControls button:hover {
+  background: var(--cyan);
+
+  color: var(--navy);
+}
+
+/* =====================================================
+   IMAGE COUNTER
+===================================================== */
+
+.imageCounter {
+  position: absolute;
+
+  top: 25px;
+  left: 25px;
+
+  padding: 10px 16px;
+
+  background: rgba(0, 20, 34, 0.85);
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  color: white;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  letter-spacing: 1px;
+
+  z-index: 50;
+}
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 1000px) {
+
+  .galleryHero {
+    min-height: 390px;
+
+    padding: 70px 6%;
+  }
+
+  .gallerySection {
+    padding: 75px 5% 90px;
+  }
+
+  .galleryGrid,
+  .loaderGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
 @media (max-width: 768px) {
-  .watermarkOverlay img {
+
+  .galleryPage {
+    padding-top: 0;
+  }
+
+  .galleryHero {
+    min-height: 360px;
+
+    padding: 65px 6%;
+  }
+
+  .heroBadge {
+    font-size: 10px;
+
+    padding: 10px 15px;
+  }
+
+  .galleryHero h1 {
+    font-size: 40px;
+
+    letter-spacing: -1.5px;
+  }
+
+  .galleryHero p {
+    font-size: 14px;
+  }
+
+  .gallerySection {
+    padding: 60px 5% 75px;
+  }
+
+  .sectionHeading {
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 20px;
+
+    margin-bottom: 30px;
+  }
+
+  .sectionHeading h2 {
+    font-size: 34px;
+  }
+
+  .galleryGrid,
+  .loaderGrid {
+    grid-template-columns: 1fr;
+
+    gap: 20px;
+  }
+
+  .galleryCard,
+  .skeletonCard {
+    height: 260px;
+  }
+
+  .cardOverlay {
+    display: none;
+  }
+
+  .watermarkLogo {
     width: 270px;
   }
 
-  .lightboxWatermark img {
-    width: 300px;
-  }
+  /* LIGHTBOX MOBILE */
 
-  .galleryCard {
-    height: 240px;
+  .lightbox {
+    padding: 10px;
   }
 
   .lightboxBox {
     width: 95vw;
     height: 80vh;
   }
+
+  .lightboxImg {
+    padding: 15px;
+  }
+
+  .lightboxWatermark img {
+    width: 300px;
+    max-width: 75%;
+  }
+
+  .lightboxNav {
+    width: 39px;
+    height: 39px;
+
+    font-size: 14px;
+  }
+
+  .lightboxPrev {
+    left: 8px;
+  }
+
+  .lightboxNext {
+    right: 8px;
+  }
+
+  .lightboxClose {
+    top: 10px;
+    right: 10px;
+
+    width: 39px;
+    height: 39px;
+  }
+
+  .mediaControls {
+    bottom: 12px;
+
+    gap: 6px;
+
+    padding: 6px 8px;
+  }
+
+  .mediaControls button {
+    width: 35px;
+    height: 35px;
+  }
+
+  .imageCounter {
+    top: 12px;
+    left: 12px;
+
+    font-size: 10px;
+  }
+
 }
 
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
 
+@media (max-width: 380px) {
 
-.lightboxBox {
-  position: relative;
-  width: 90vw;
-  height: 90vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  .galleryHero h1 {
+    font-size: 33px;
+  }
 
-  overflow: hidden;
-  background: black;
+  .galleryHero p {
+    font-size: 13px;
+  }
+
+  .sectionHeading h2 {
+    font-size: 29px;
+  }
+
+  .galleryCard,
+  .skeletonCard {
+    height: 230px;
+  }
+
+  .watermarkLogo {
+    width: 220px;
+  }
+
+  .lightboxWatermark img {
+    width: 230px;
+  }
+
 }
 
-.lightboxImg,
-.lightboxVideo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  z-index: 1;
+/* =====================================================
+   ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .galleryPage *,
+  .galleryPage *::before,
+  .galleryPage *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
 }
-
-

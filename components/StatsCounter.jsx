@@ -1,75 +1,137 @@
 "use client";
+
 import "@/styles/StatsCounter.css";
 
-import { Container, Grid, Box, Typography, Card } from "@mui/material";
+import { Container, Box, Typography } from "@mui/material";
 import CountUp from "react-countup";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 const stats = [
-  { number: 35, label: "Years Experience" },
-  { number: 300, label: "Projects Completed" },
-  { number: 500, label: "Happy Clients" },
-  { number: 24, label: "24/7 Support" },
+  {
+    number: 35,
+    suffix: "+",
+    label: "Years of Experience",
+    description:
+      "Experience in swimming pool construction, maintenance and equipment solutions.",
+  },
+  {
+    number: 300,
+    suffix: "+",
+    label: "Projects Completed",
+    description:
+      "Residential and commercial swimming pool projects.",
+  },
+  {
+    number: 500,
+    suffix: "+",
+    label: "Clients Served",
+    description:
+      "Customers served through swimming pool products and services.",
+  },
+  {
+    number: 24,
+    suffix: "/7",
+    label: "Customer Support",
+    description:
+      "Assistance for swimming pool enquiries and customer support.",
+  },
 ];
 
 export default function StatsCounter() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
-    <Box className="statsSection">
-      <Container>
+    <Box
+      component="section"
+      className="statsSection"
+      aria-labelledby="stats-heading"
+    >
+      <Container maxWidth="lg">
 
+        {/* SECTION HEADER */}
         <Box className="statsHeader">
-          <h2 className="statsTitle">
-            Our Achievements in Swimming Pool Industry
-          </h2>
 
-          <h3 className="statsSub">
-            Trusted swimming pool construction company in Karachi with proven results
-          </h3>
+          <Typography
+            component="span"
+            className="statsEyebrow"
+          >
+            Experience & Achievements
+          </Typography>
+
+          <Typography
+            component="h2"
+            id="stats-heading"
+            className="statsTitle"
+          >
+            Our Achievements in the Swimming Pool Industry
+          </Typography>
+
+          <Box className="statsDivider" />
+
+          <Typography
+            component="p"
+            className="statsSub"
+          >
+            Pool Captain brings experience in swimming pool construction,
+            maintenance and equipment supply in Karachi, Pakistan.
+          </Typography>
+
         </Box>
 
+        {/* STATISTICS GRID */}
+        <Box className="statsGrid">
 
+          {stats.map((item) => (
 
-        <Box
-  sx={{
-    display: "flex",
-    justifyContent: "center",
-    width: "100%",
-    px: { xs: 2, sm: 3, md: 0 }, // mobile spacing fix
-  }}
->
-  <Grid
-    container
-    spacing={4}
-    sx={{
-      maxWidth: "1100px",
-      width: "100%",
-      justifyContent: "center",
-    }}
-  >
-    {stats.map((item, i) => (
-      <Grid  xs={6} sm={6} md={3} key={i}>
+            <motion.article
+              key={item.label}
+              className="statsCard"
+              whileHover={shouldReduceMotion ? undefined : { y: -5 }}
+              transition={{ duration: 0.25 }}
+              aria-label={`${item.number}${item.suffix} ${item.label}`}
+            >
 
-        <motion.div whileHover={{ y: -8 }}>
+              {/* ANIMATED NUMBER */}
+              <Typography
+                component="p"
+                className="statsNumber"
+                aria-hidden="true"
+              >
+                <CountUp
+                  end={item.number}
+                  duration={shouldReduceMotion ? 0 : 2.5}
+                  suffix={item.suffix}
+                  enableScrollSpy
+                  scrollSpyOnce
+                />
+              </Typography>
 
-          <Card className="statsCard">
+              {/* ACCESSIBLE STATIC NUMBER */}
+              <span className="srOnly">
+                {item.number}{item.suffix} {item.label}
+              </span>
 
-            <Typography className="statsNumber">
-              <CountUp end={item.number} duration={3} />+
-            </Typography>
+              {/* STATISTIC TITLE */}
+              <Typography
+                component="h3"
+                className="statsLabel"
+              >
+                {item.label}
+              </Typography>
 
-            <Typography className="statsLabel">
-              {item.label}
-            </Typography>
+              {/* DESCRIPTION */}
+              <Typography
+                component="p"
+                className="statsDescription"
+              >
+                {item.description}
+              </Typography>
 
-          </Card>
+            </motion.article>
 
-        </motion.div>
+          ))}
 
-      </Grid>
-    ))}
-  </Grid>
-</Box>
-       
+        </Box>
 
       </Container>
     </Box>

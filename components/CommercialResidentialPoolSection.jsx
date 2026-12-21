@@ -1,17 +1,13 @@
 "use client";
+
 import Link from "next/link";
 
 import "@/styles/CommercialResidentialPoolSection.css";
-import ReadMore from "@/components/ReadMore";
 
 import {
   Box,
   Container,
   Typography,
-  Grid,
-  Card,
-  CardContent,
-  Button,
 } from "@mui/material";
 
 import ApartmentIcon from "@mui/icons-material/Apartment";
@@ -25,135 +21,160 @@ const services = [
   {
     icon: <ApartmentIcon />,
     title: "Commercial Pool Maintenance",
-    desc: "Professional swimming pool maintenance services in Karachi for hotels, clubs, schools, gyms, apartments and commercial facilities.",
+    desc: "Pool cleaning, water treatment and equipment inspection for hotels, clubs, schools, gyms and other commercial facilities.",
   },
   {
     icon: <HomeWorkIcon />,
     title: "Residential Pool Maintenance",
-    desc: "Complete residential swimming pool cleaning, filtration inspection and water balancing for villas and homes.",
+    desc: "Regular cleaning, water testing and filtration maintenance for private homes, villas and residential pools.",
   },
   {
     icon: <WaterDropIcon />,
-    title: "Water Treatment Solutions",
-    desc: "Advanced chlorine treatment, algae removal, chemical balancing and crystal-clear water maintenance services.",
+    title: "Pool Water Treatment",
+    desc: "Water testing, chlorine balancing, algae removal and treatment to maintain clean and balanced pool water.",
   },
   {
     icon: <EngineeringIcon />,
     title: "Pool Equipment Inspection",
-    desc: "Expert inspection and servicing of pool pumps, filters, motors, underwater lights and circulation systems.",
+    desc: "Inspection and servicing of pumps, sand filters, multiport valves and circulation systems.",
   },
   {
     icon: <CleaningServicesIcon />,
-    title: "Routine Pool Cleaning",
-    desc: "Weekly and monthly swimming pool cleaning services ensuring hygiene, safety and long-term durability.",
+    title: "Swimming Pool Cleaning",
+    desc: "Routine vacuuming, brushing, surface cleaning and debris removal for swimming pools.",
   },
   {
     icon: <VerifiedIcon />,
-    title: "Trusted Pool Experts",
-    desc: "30+ years of experience in swimming pool maintenance, repair and construction services across Karachi Pakistan.",
+    title: "Professional Maintenance Team",
+    desc: "Technical support for pool maintenance, cleaning, equipment servicing and water treatment.",
   },
 ];
 
 export default function CommercialResidentialPoolSection() {
   return (
-    <Box className="maintenanceWrapper">
-
+    <Box
+      component="section"
+      className="maintenanceWrapper"
+      aria-labelledby="maintenance-section-title"
+    >
       {/* BACKGROUND OVERLAY */}
-      <Box className="maintenanceOverlay" />
+      <Box
+        className="maintenanceOverlay"
+        aria-hidden="true"
+      />
 
-      <Container maxWidth="lg" className="maintenanceContainer">
+      <Container
+        maxWidth="lg"
+        className="maintenanceContainer"
+      >
 
-        {/* ================= HEADER ================= */}
+        {/* SECTION HEADER */}
+
         <Box className="maintenanceHeader">
 
-          <h2 className="maintenanceTitle">
-            Commercial & Residential Swimming Pool Maintenance Services in Karachi
-          </h2>
+          <Typography
+            component="span"
+            className="maintenanceEyebrow"
+          >
+            RESIDENTIAL & COMMERCIAL SERVICES
+          </Typography>
 
-          <Typography className="maintenanceSubtitle">
-            Pool Captain provides professional swimming pool maintenance services in Karachi Pakistan
-            for residential homes, villas, hotels, clubs, gyms, schools and commercial projects.
-            We specialize in pool cleaning, filtration systems, water treatment, equipment servicing,
-            leak inspection and complete swimming pool maintenance solutions.
+          <Typography
+            component="h2"
+            id="maintenance-section-title"
+            className="maintenanceTitle"
+          >
+            Commercial & Residential Swimming Pool Maintenance
+          </Typography>
+
+          <Box className="maintenanceDivider" />
+
+          <Typography
+            component="p"
+            className="maintenanceSubtitle"
+          >
+            Professional swimming pool cleaning, water treatment,
+            equipment inspection and maintenance for residential
+            and commercial pools in Karachi.
           </Typography>
 
         </Box>
 
-        {/* ================= CARDS ================= */}
-        <Grid
-          container
-          spacing={4}
+        {/* SERVICE CARDS */}
 
-        >
-          {services.map((item, i) => (
-            <Grid xs={12} sm={6} md={4} key={i}>
+        <Box className="maintenanceGrid">
 
-              <Card className="maintenanceCard">
+          {services.map((item) => (
 
-                <CardContent className="maintenanceContent">
+            <Box
+              component="article"
+              className="maintenanceCard"
+              key={item.title}
+            >
 
-                  <Box className="maintenanceIcon">
-                    {item.icon}
-                  </Box>
+              <Box
+                className="maintenanceIcon"
+                aria-hidden="true"
+              >
+                {item.icon}
+              </Box>
 
-                  <Typography className="maintenanceCardTitle">
-                    {item.title}
-                  </Typography>
+              <Typography
+                component="h3"
+                className="maintenanceCardTitle"
+              >
+                {item.title}
+              </Typography>
 
-                  <Typography className="maintenanceCardDesc">
-                    {item.desc}
-                  </Typography>
+              <Typography
+                component="p"
+                className="maintenanceCardDesc"
+              >
+                {item.desc}
+              </Typography>
 
-                </CardContent>
+            </Box>
 
-              </Card>
-
-            </Grid>
           ))}
-        </Grid>
 
-        {/* ================= SEO CONTENT ================= */}
+        </Box>
+
+        {/* SHORT SEO CONTENT */}
+
         <Box className="seoSection">
 
-          <h3 className="seoHeading">
-            Trusted Swimming Pool Maintenance Company in Karachi
-          </h3>
-
-
-
-
-          <Typography className="seoText">
-            <ReadMore
-              text="Pool Captain is one of the leading swimming pool maintenance companies in Karachi,
-                offering premium commercial and residential swimming pool maintenance services with
-            35+ years of experience. Our expert swimming pool technicians provide complete pool
-            cleaning, water treatment, filtration system servicing, pool pump maintenance,
-            underwater lighting inspection, leak detection and chemical balancing solutions.
-
-            We maintain residential swimming pools, luxury villa pools, rooftop pools,
-            hotel pools, club pools and commercial swimming pools using advanced maintenance
-            techniques and high-quality pool chemicals. Our swimming pool maintenance services
-            in Karachi focus on hygiene, water clarity, equipment efficiency and long-term durability.
-
-            Whether you need weekly pool cleaning, monthly maintenance contracts or complete
-            swimming pool equipment servicing, Pool Captain delivers reliable, affordable and
-            professional pool maintenance services across Karachi Pakistan."
-            maxLength={550}
-            />
-
+          <Typography
+            component="h3"
+            className="seoHeading"
+          >
+            Swimming Pool Maintenance Services in Karachi
           </Typography>
 
+          <Typography
+            component="p"
+            className="seoText"
+          >
+            Pool Captain provides residential and commercial swimming
+            pool maintenance in Karachi, including DHA, Clifton and
+            surrounding areas. Our services cover pool vacuuming,
+            cleaning, water testing, chemical balancing, filtration
+            maintenance and equipment repairs.
+          </Typography>
 
+          {/* INTERNAL LINK */}
 
-          <Link className="maintenanceBtn" href='/pool-services/pool-maintenance'>
-            Request Maintenance Service
+          <Link
+            href="/pool-services/pool-maintenance"
+            className="maintenanceBtn"
+            aria-label="Explore swimming pool maintenance services"
+          >
+            Explore Pool Maintenance Services
+            <span aria-hidden="true"> →</span>
           </Link>
-
 
         </Box>
 
       </Container>
-
     </Box>
   );
 }

@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import "@/styles/serviceCoverage.css";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 import {
   FaMapMarkerAlt,
@@ -11,101 +12,131 @@ import {
   FaCogs,
 } from "react-icons/fa";
 
-export default function ServiceCoverageSection() {
-  return (
-    <section className="service_coverage_section">
+const coverageServices = [
+  {
+    icon: <FaMapMarkerAlt aria-hidden="true" />,
+    title: "Swimming Pool Service Areas",
+    description:
+      "Pool Captain provides swimming pool services across Karachi, including DHA, Clifton, Bahria Town Karachi, Scheme 33, Gulshan-e-Iqbal and surrounding residential and commercial areas.",
+  },
+  {
+    icon: <FaTools aria-hidden="true" />,
+    title: "Pool Construction & Renovation",
+    description:
+      "Swimming pool construction, renovation, leakage inspection, tile replacement, waterproofing and structural repairs for residential and commercial swimming pools.",
+  },
+  {
+    icon: <FaWater aria-hidden="true" />,
+    title: "Pool Maintenance & Water Treatment",
+    description:
+      "Swimming pool cleaning, vacuuming, water testing, chemical balancing, chlorine treatment and algae removal to help maintain clean and properly balanced pool water.",
+  },
+  {
+    icon: <FaCogs aria-hidden="true" />,
+    title: "Pool Equipment & Spa Installation",
+    description:
+      "Supply, installation and servicing of swimming pool pumps, sand filters, filtration systems, heat pumps, jacuzzi equipment, sauna and steam room systems.",
+  },
+];
 
-      {/* HEADER */}
+export default function ServiceCoverageSection() {
+  const shouldReduceMotion = useReducedMotion();
+
+  const reveal = {
+    initial: shouldReduceMotion ? false : { opacity: 0, y: 20 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, amount: 0.15 },
+    transition: { duration: shouldReduceMotion ? 0 : 0.5 },
+  };
+
+  return (
+    <section
+      className="service_coverage_section"
+      aria-labelledby="service-coverage-title"
+    >
+      {/* SECTION HEADER */}
       <motion.div
         className="service_coverage_header"
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
+        {...reveal}
       >
-        <h2>
-          <FaSwimmingPool />
-          Pool Services Across Karachi & Surroundings
+        <span className="service_coverage_eyebrow">
+          OUR SERVICE COVERAGE
+        </span>
+
+        <h2 id="service-coverage-title">
+          <FaSwimmingPool aria-hidden="true" />
+          Swimming Pool Services Across Karachi & Surrounding Areas
         </h2>
 
+        <span className="service_coverage_divider" />
+
         <p>
-          We provide professional swimming pool construction, maintenance,
-          repair, waterproofing, filtration systems, chemical balancing and
-          equipment installation services across Karachi and nearby regions.
+          Pool Captain provides swimming pool construction, maintenance,
+          repair, renovation, waterproofing, filtration system installation
+          and equipment servicing across Karachi, Pakistan. We work with
+          residential properties, commercial facilities, hotels, clubs and
+          private swimming pool projects.
         </p>
       </motion.div>
 
-      {/* GRID */}
+      {/* SERVICE COVERAGE CARDS */}
       <div className="service_coverage_grid">
+        {coverageServices.map((item, index) => (
+          <motion.article
+            className="coverage_card"
+            key={item.title}
+            initial={
+              shouldReduceMotion ? false : { opacity: 0, y: 20 }
+            }
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{
+              duration: shouldReduceMotion ? 0 : 0.45,
+              delay: shouldReduceMotion ? 0 : index * 0.07,
+            }}
+          >
+            <div className="coverage_icon" aria-hidden="true">
+              {item.icon}
+            </div>
 
-        {/* LOCATIONS */}
-        <motion.div
-          className="coverage_card"
-          whileHover={{ y: -6 }}
-        >
-          <FaMapMarkerAlt className="coverage_icon" />
-          <h3>Service Areas</h3>
-          <p>
-            Karachi, DHA, Clifton, Bahria Town, Scheme 33, Gulshan-e-Iqbal,
-            and nearby residential & commercial zones.
-          </p>
-        </motion.div>
+            <h3>{item.title}</h3>
 
-        {/* CORE SEO */}
-        <motion.div
-          className="coverage_card"
-          whileHover={{ y: -6 }}
-        >
-          <FaTools className="coverage_icon" />
-          <h3>Pool Construction & Repair</h3>
-          <p>
-            Expert swimming pool construction, renovation, leak detection,
-            tile replacement, waterproofing and structural repair services.
-          </p>
-        </motion.div>
-
-        {/* MAINTENANCE */}
-        <motion.div
-          className="coverage_card"
-          whileHover={{ y: -6 }}
-        >
-          <FaWater className="coverage_icon" />
-          <h3>Maintenance & Chemicals</h3>
-          <p>
-            Weekly pool maintenance, chemical balancing, water treatment,
-            cleaning services and algae control for all pool types.
-          </p>
-        </motion.div>
-
-        {/* EQUIPMENT */}
-        <motion.div
-          className="coverage_card"
-          whileHover={{ y: -6 }}
-        >
-          <FaCogs className="coverage_icon" />
-          <h3>Equipment Installation</h3>
-          <p>
-            Pool pumps, filtration systems, heat pumps, jacuzzi systems,
-            sauna and steam room equipment installation & servicing.
-          </p>
-        </motion.div>
-
+            <p>{item.description}</p>
+          </motion.article>
+        ))}
       </div>
 
-      {/* SEO FOOT NOTE (LIGHT, NOT HEAVY TEXT) */}
+      {/* SUPPORTING CONTENT */}
       <motion.div
         className="service_coverage_footer"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
+        initial={shouldReduceMotion ? false : { opacity: 0, y: 15 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
+        transition={{ duration: shouldReduceMotion ? 0 : 0.5 }}
       >
-        <p>
-          Trusted swimming pool experts in Karachi delivering premium pool
-          construction, maintenance and spa engineering solutions for residential,
-          commercial and luxury resort projects.
-        </p>
-      </motion.div>
+        <h3>
+          Swimming Pool Contractors & Maintenance Services in Karachi
+        </h3>
 
+        <p>
+          Whether you are planning a new swimming pool, require equipment
+          installation or need ongoing pool maintenance, Pool Captain
+          provides solutions for residential and commercial requirements.
+          Our services include pool construction, cleaning, filtration,
+          water treatment, repairs and equipment servicing. Contact our
+          team to discuss your swimming pool project or maintenance needs
+          in Karachi.
+        </p>
+
+        <Link
+          href="/contact"
+          className="service_coverage_btn"
+          aria-label="Contact Pool Captain for swimming pool services in Karachi"
+        >
+          Contact Pool Captain
+          <span aria-hidden="true">→</span>
+        </Link>
+      </motion.div>
     </section>
   );
 }

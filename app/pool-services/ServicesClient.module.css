@@ -1,17 +1,29 @@
-/* ================= HERO SECTION (FULL WIDTH LIKE ABOUT PAGE) ================= */
+/* =========================================
+   POOL CAPTAIN - SERVICES PAGE
+   Responsive and SEO-friendly styling
+========================================= */
+
+.servicesPage {
+  width: 100%;
+  overflow: hidden;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
 
 .servicesHeroSection {
   position: relative;
-  width: 100vw;       /* FULL WIDTH FIX */
-  height: 75vh;
+  width: 100vw;
+  height: clamp(420px, 75vh, 760px);
   margin-left: calc(-50vw + 50%);
   overflow: hidden;
+
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-/* IMAGE WRAPPER */
 .servicesHeroImageWrapper {
   position: absolute;
   inset: 0;
@@ -19,310 +31,441 @@
   height: 100%;
 }
 
-/* IMAGE FIX INSIDE NEXT IMAGE */
 .servicesHeroImageWrapper img {
   object-fit: cover;
   object-position: center;
 }
 
-/* DARK OVERLAY */
 .servicesHeroOverlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 0.35),
-    rgba(0, 0, 0, 0.75)
-  );
   z-index: 1;
+
+  background: linear-gradient(
+    135deg,
+    rgba(0, 22, 40, 0.72),
+    rgba(0, 119, 182, 0.45),
+    rgba(0, 0, 0, 0.65)
+  );
 }
 
-/* TEXT CONTENT */
+/* HERO CONTENT */
+
 .servicesHeroContent {
   position: relative;
   z-index: 2;
+
+  width: 100%;
+  max-width: 1050px;
+
+  padding: 30px 24px;
+  margin: 0 auto;
+
   text-align: center;
-  color: white;
-  max-width: 900px;
-  padding: 20px;
+  color: #ffffff;
 }
 
-/* TITLE */
+.servicesHeroEyebrow {
+  display: inline-block;
+  margin-bottom: 18px;
+
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1.5;
+
+  color: #8be7ff;
+}
+
 .servicesHeroContent h1 {
-  font-size: clamp(28px, 5vw, 55px);
+  max-width: 950px;
+  margin: 0 auto;
+
+  font-size: clamp(30px, 5vw, 58px);
   font-weight: 800;
-  text-shadow: 0 5px 25px rgba(0, 0, 0, 0.6);
+  line-height: 1.15;
+  letter-spacing: -1.2px;
+
+  color: #ffffff;
+
+  text-shadow: 0 5px 25px rgba(0, 0, 0, 0.55);
 }
 
-/* SUBTITLE */
 .servicesHeroContent p {
-  margin-top: 12px;
+  max-width: 800px;
+  margin: 22px auto 0;
+
+  font-size: clamp(14px, 1.5vw, 18px);
+  font-weight: 500;
+  line-height: 1.8;
+
+  color: rgba(255, 255, 255, 0.94);
+}
+
+/* =========================================
+   SECTION HEADER
+========================================= */
+
+.sectionHeader {
+  width: 100%;
+  max-width: 1100px;
+
+  margin: 0 auto;
+  padding: 65px 24px 25px;
+
+  text-align: center;
+}
+
+.sectionEyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+
+  color: #0077b6;
+}
+
+.sectionHeader h2 {
+  margin: 0 0 18px;
+
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.6px;
+
+  color: #0c3b5c;
+}
+
+.sectionHeader p {
+  max-width: 850px;
+  margin: 0 auto;
+
+  font-size: clamp(14px, 1.2vw, 17px);
+  font-weight: 400;
+  line-height: 1.85;
+
+  color: #687687;
+}
+
+/* =========================================
+   SERVICES LISTING SECTION
+========================================= */
+
+.servicesListingSection {
+  width: 100%;
+  max-width: 1440px;
+
+  margin: 0 auto;
+  padding: 35px 24px 75px;
+}
+
+.servicesListingTitle {
+  margin: 0 auto 15px;
+
+  text-align: center;
+
+  font-size: clamp(25px, 3vw, 36px);
+  font-weight: 800;
+  line-height: 1.3;
+
+  color: #0c3b5c;
+}
+
+.servicesListingDescription {
+  max-width: 850px;
+  margin: 0 auto 35px;
+
+  text-align: center;
+
   font-size: 16px;
-  opacity: 0.9;
+  line-height: 1.8;
+
+  color: #687687;
 }
 
-/* MOBILE */
-@media (max-width: 768px) {
-  .servicesHeroSection {
-    height: 55vh;
-  }
-
-  .servicesHeroContent h1 {
-    font-size: 26px;
-  }
-
-  .servicesHeroContent p {
-    font-size: 14px;
-  }
-}
-
-/* ================= GRID ================= */
+/* =========================================
+   SERVICES GRID
+========================================= */
 
 .servicesGrid {
-  margin-top: 60px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  align-items: stretch;
   gap: 28px;
+
+  width: 100%;
+  margin: 0 auto;
 }
 
-/* ================= PREMIUM CARD ================= */
+/* =========================================
+   PREMIUM SERVICE CARD
+========================================= */
 
 .serviceCard {
   position: relative;
-  background: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(12px);
-  border-radius: 22px;
-  padding: 28px;
-  border: 1px solid rgba(32, 124, 198, 0.12);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
-  transition: all 0.35s ease;
   overflow: hidden;
-  cursor: pointer;
+
+  padding: 28px;
+
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(0, 119, 182, 0.14);
+  border-radius: 18px;
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.055);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
 }
 
-/* TOP BLUE GLOW EFFECT */
 .serviceCard::before {
   content: "";
+
   position: absolute;
   top: -50%;
   right: -50%;
+
   width: 200%;
   height: 200%;
+
   background: radial-gradient(
     circle,
-    rgba(32, 124, 198, 0.15),
+    rgba(0, 180, 216, 0.12),
     transparent 60%
   );
+
   transform: rotate(25deg);
   opacity: 0;
-  transition: 0.5s ease;
+
+  transition: opacity 0.4s ease;
 }
 
-/* HOVER EFFECT */
 .serviceCard:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
-  border-color: rgba(32, 124, 198, 0.3);
+  transform: translateY(-7px);
+
+  border-color: rgba(0, 180, 216, 0.45);
+
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.10);
 }
 
 .serviceCard:hover::before {
   opacity: 1;
 }
 
-/* ICON WRAPPER (CIRCLE STYLE) */
+/* SERVICE ICON */
+
 .serviceIcon {
-  width: 58px;
-  height: 58px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 16px;
-  background: linear-gradient(135deg, #207cc6, #4fc3f7);
-  color: white;
-  font-size: 24px;
+
+  width: 58px;
+  height: 58px;
+
   margin-bottom: 18px;
-  box-shadow: 0 10px 20px rgba(32, 124, 198, 0.25);
+
+  border-radius: 16px;
+
+  background: linear-gradient(
+    135deg,
+    #0077b6,
+    #00b4d8
+  );
+
+  color: #ffffff;
+  font-size: 24px;
+
+  box-shadow: 0 10px 20px rgba(0, 119, 182, 0.20);
 }
 
-/* TITLE */
+/* SERVICE CARD TITLE */
+
 .serviceCard h3 {
-  font-size: 18px;
-  font-weight: 700;
-  color: #0b2b3c;
-  margin-bottom: 10px;
+  margin: 0 0 12px;
+
+  font-size: 19px;
+  font-weight: 750;
   line-height: 1.4;
+
+  color: #0c3b5c;
 }
 
-/* DESCRIPTION */
-/* .serviceCard p {
-  font-size: 14px;
-  color: black;
-  line-height: 1.7;
-} */
+/* SERVICE CARD DESCRIPTION */
 
-.serviceCardparagrah{
-  font-size: 14px;
-  color: #555;
-  line-height: 1.7;
+.serviceCardparagrah {
+  margin: 0;
+
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.75;
+
+  color: #687687;
 }
 
-/* BUTTON (MODERN STYLE) */
+/* SERVICE BUTTON */
+
 .serviceBtn {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+
+  gap: 7px;
+
   margin-top: 18px;
-  padding: 10px 16px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #207cc6, #4fc3f7);
-  color: white;
-  font-size: 13px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: all 0.3s ease;
-  position: relative;
+  padding: 11px 17px;
+
   overflow: hidden;
+
+  border: none;
+  border-radius: 10px;
+
+  background: linear-gradient(
+    135deg,
+    #0077b6,
+    #00b4d8
+  );
+
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-/* BUTTON HOVER ANIMATION */
 .serviceBtn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(32, 124, 198, 0.3);
+
+  box-shadow: 0 10px 25px rgba(0, 119, 182, 0.25);
 }
 
-/* BUTTON SHINE EFFECT */
-.serviceBtn::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    120deg,
-    transparent,
-    rgba(255, 255, 255, 0.4),
-    transparent
-  );
-  transition: 0.5s;
-}
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
 
-.serviceBtn:hover::after {
-  left: 100%;
-}
-
-.servicesSEOIntro {
-  max-width: 1100px;
-  margin: 60px auto 20px auto;
-  text-align: center;
-  padding: 20px;
-}
-
-.servicesSEOIntro h2 {
-  font-size: 34px;
-  font-weight: 800;
-  color: #0b2b3c;
-  margin-bottom: 20px;
-}
-
-.servicesSEOIntro p {
-  font-size: 16px;
-  color: #555;
-  line-height: 1.9;
-  margin-bottom: 15px;
-}
-
-/* MOBILE */
-@media (max-width: 768px) {
-  .servicesSEOIntro h2 {
-    font-size: 24px;
+@media (max-width: 1200px) {
+  .servicesGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
   }
 
-  .servicesSEOIntro p {
+  .servicesListingSection {
+    padding-right: 35px;
+    padding-left: 35px;
+  }
+}
+
+@media (max-width: 900px) {
+  .servicesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .servicesHeroSection {
+    height: 60vh;
+    min-height: 420px;
+  }
+
+  .sectionHeader {
+    padding-top: 50px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .servicesHeroSection {
+    height: 55vh;
+    min-height: 370px;
+  }
+
+  .servicesHeroContent {
+    padding: 20px;
+  }
+
+  .servicesHeroEyebrow {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+  }
+
+  .servicesHeroContent h1 {
+    font-size: clamp(27px, 8vw, 36px);
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+  }
+
+  .servicesHeroContent p {
+    margin-top: 16px;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .sectionHeader {
+    padding: 42px 20px 20px;
+  }
+
+  .sectionHeader h2 {
+    font-size: 25px;
+  }
+
+  .sectionHeader p {
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .servicesListingSection {
+    padding: 25px 18px 50px;
+  }
+
+  .servicesListingTitle {
+    font-size: 25px;
+  }
+
+  .servicesListingDescription {
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .servicesGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .serviceCard {
+    padding: 23px;
+  }
+
+  .serviceCard h3 {
+    font-size: 18px;
+  }
+
+  .serviceCardparagrah {
     font-size: 14px;
   }
 }
 
+/* =========================================
+   ACCESSIBILITY - REDUCED MOTION
+========================================= */
 
-.servicesGrid {
-  padding: 40px 70px; /* side space from screen edges */
-
-  display: grid;
-  grid-template-columns: repeat(4, 1fr); /* 4 cards per row */
-  gap: 28px;
-
-  align-items: stretch;
-}
-
-/* =========================
-   RESPONSIVE DESIGN
-========================= */
-
-@media (max-width: 1200px) {
-  .servicesGrid {
-    grid-template-columns: repeat(3, 1fr);
-    padding: 30px 50px;
-  }
-}
-
-@media (max-width: 900px) {
-  .servicesGrid {
-    grid-template-columns: repeat(2, 1fr);
-    padding: 25px 30px;
-  }
-}
-
-@media (max-width: 600px) {
-  .servicesGrid {
-    grid-template-columns: repeat(1, 1fr);
-    padding: 20px;
-  }
-}
-
-
-.sectionHeader {
-  padding: 60px 70px 20px 70px;
-  text-align: center;
-  max-width: 1000px;
-  margin: 0 auto;
-}
-
-.sectionHeader h2 {
-  font-size: 2.4rem;
-  font-weight: 900;
-  color: #111827;
-  margin-bottom: 14px;
-  letter-spacing: -0.5px;
-}
-
-.sectionHeader p {
-  font-size: 1.05rem;
-  line-height: 1.8;
-  color: #6b7280;
-}
-
-/* ================= RESPONSIVE ================= */
-
-@media (max-width: 900px) {
-  .sectionHeader {
-    padding: 40px 30px 10px 30px;
+@media (prefers-reduced-motion: reduce) {
+  .serviceCard,
+  .serviceCard::before,
+  .serviceBtn {
+    transition: none;
   }
 
-  .sectionHeader h2 {
-    font-size: 2rem;
-  }
-
-  .sectionHeader p {
-    font-size: 0.95rem;
-  }
-}
-
-@media (max-width: 600px) {
-  .sectionHeader h2 {
-    font-size: 1.6rem;
-  }
-
-  .sectionHeader p {
-    font-size: 0.9rem;
+  .serviceCard:hover,
+  .serviceBtn:hover {
+    transform: none;
   }
 }

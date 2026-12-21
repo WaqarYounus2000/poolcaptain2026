@@ -1,13 +1,5 @@
-"use client";
 
-import dynamic from "next/dynamic";
-
-const GalleryClient = dynamic(
-  () => import("./GalleryClient"),
-  {
-    ssr: false,
-  }
-);
+import GalleryClient from "./GalleryClient";
 
 export default function GalleryWrapper() {
   return <GalleryClient />;
