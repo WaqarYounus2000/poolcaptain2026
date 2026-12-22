@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 
-import "@/styles/CommercialResidentialPoolSection.css";
+import "../styles/CommercialResidentialPoolSection.css";
 
 import {
   Box,

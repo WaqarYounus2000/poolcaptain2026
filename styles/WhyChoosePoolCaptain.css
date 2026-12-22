@@ -1,174 +1,375 @@
+/* ==========================================
+   POOL CAPTAIN - WHY CHOOSE US
+   CLASSIC LUXURY DESIGN
+   RESPONSIVE + SEO FRIENDLY
+========================================== */
+
 /* ================= WRAPPER ================= */
+
 .whyWrapper {
-    padding: 90px 0;
-    background: linear-gradient(to bottom, #f4faff, #ffffff);
-    text-align: center;
+  position: relative;
+  overflow: hidden;
+
+  padding: clamp(65px, 8vw, 105px) 20px;
+
+  /* ORIGINAL BACKGROUND GRADIENT RETAINED */
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(0, 180, 216, 0.08),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      rgba(0, 119, 182, 0.09),
+      transparent 35%
+    ),
+    linear-gradient(
+      180deg,
+      #f4faff 0%,
+      #ffffff 100%
+    );
 }
 
 /* ================= HEADER ================= */
+
 .whyHeader {
-    max-width: 850px;
-    margin: 0 auto 50px auto;
+  max-width: 850px;
+  margin: 0 auto 50px;
+  text-align: center;
+}
+
+.whyEyebrow {
+  display: inline-block;
+  margin-bottom: 15px;
+
+  padding: 7px 16px;
+
+  border-radius: 30px;
+  background: rgba(0, 180, 216, 0.09);
+
+  color: #00b4d8;
+
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  line-height: 1.5;
 }
 
 .whyTitle {
-    font-size: 32px !important;
-    font-weight: 700 !important;
-    background: linear-gradient(90deg, #0077b6, #00b4d8);
-    -webkit-text-fill-color: transparent;
-    -webkit-background-clip: text;
-   
+  color: #142b45;
+
+  font-size: clamp(28px, 3.5vw, 40px) !important;
+  font-weight: 800 !important;
+
+  line-height: 1.25 !important;
+  letter-spacing: -0.5px;
+}
+
+.whyDivider {
+  width: 58px;
+  height: 3px;
+
+  margin: 18px auto;
+
+  border-radius: 2px;
+  background: #00b4d8;
 }
 
 .whySubtitle {
-    margin-top: 12px;
-    
+  max-width: 760px;
+  margin: 0 auto !important;
 
-    line-height: 1.7;
-    color: rgb(102, 102, 102);
-    font-size: 20px !important;
-    font-weight: 500 !important
+  color: #687687;
+
+  font-size: clamp(15px, 1.3vw, 17px) !important;
+  font-weight: 400 !important;
+
+  line-height: 1.8 !important;
 }
 
-/* ================= CARD ================= */
+/* ================= FEATURES GRID ================= */
+
+.whyGrid {
+  display: grid;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 22px;
+  align-items: stretch;
+}
+
+/* ================= FEATURE CARD ================= */
+
 .whyCard {
-    height: 100%;
-    border-radius: 18px !important;
-    text-align: center;
-    padding: 10px;
-    background: #ffffff !important;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06) !important;
-    transition: all 0.3s ease;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+
+  border-radius: 12px !important;
+
+  background: #ffffff !important;
+
+  border: 1px solid #e8ebef;
+  border-bottom: 3px solid #00b4d8;
+
+  box-shadow: 0 8px 25px rgba(20, 43, 69, 0.045) !important;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease !important;
 }
 
 .whyCard:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 15px 35px rgba(0, 180, 216, 0.15) !important;
+  transform: translateY(-5px);
+
+  border-color: transparent;
+  cursor: pointer;
+
+  box-shadow: 0 14px 30px rgba(20, 43, 69, 0.09) !important;
 }
 
-/* ================= ICON ================= */
-.whyIcon {
-    font-size: 40px;
-    color: #0077b6;
-    margin-bottom: 10px;
-}
+/* ================= CARD CONTENT ================= */
 
-/* ================= TITLE ================= */
-.whyCardTitle {
-    font-size: 24px !important;
-    font-weight: 700;
-    color: #0a3d62;
-}
-
-/* ================= DESCRIPTION ================= */
-.whyCardDesc {
-    font-size: 13px;
-    color: #666;
-    margin-top: 8px;
-    line-height: 1.6;
-}
-
-/* ================= SEO SECTION ================= */
-.whySeo {
-    max-width: 900px;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-.seoHeading {
-    color: #0a3d62;
-    margin: 15px 0 !important;
-    font-size: 24px !important;
-    font-weight: 700 !important;
-    line-height: 1.2 !important;
-}
-
-.seoText {
-    color: rgb(102, 102, 102);
-    margin-top: 8px;
-    font-size: 20px !important;
-    font-weight: 500 !important
-}
-
-/* ================= WRAPPER ================= */
-.whyWrapper {
-    padding: 90px 0;
-    background: linear-gradient(to bottom, #f4faff, #ffffff);
-    text-align: center;
-}
-
-/* ================= CARD GRID CENTER FIX ================= */
-.MuiGrid-container {
-    justify-content: center;
-}
-
-/* ================= CARD ================= */
-.whyCard {
-    width: 100%;
-    max-width: 260px;
-    /* FIXED SIZE */
-    height: 300px;
-    /* FIXED HEIGHT */
-    margin: auto;
-
-    border-radius: 18px !important;
-    text-align: center;
-
-    background: rgba(255, 255, 255, 0.9) !important;
-    backdrop-filter: blur(10px);
-
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06) !important;
-
-    transition: all 0.3s ease;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.whyCard:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 18px 40px rgba(0, 180, 216, 0.2) !important;
-}
-
-/* ================= CONTENT CENTER ================= */
 .whyContent {
-    text-align: center;
-    padding: 15px !important;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+
+  padding: 27px 19px !important;
+
+  text-align: center;
+}
+
+.whyContent:last-child {
+  padding-bottom: 27px !important;
 }
 
 /* ================= ICON ================= */
+
 .whyIcon {
-    font-size: 38px;
-    color: #0077b6;
-    margin-bottom: 10px;
+  width: 62px;
+  height: 62px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 17px;
+
+  border-radius: 14px;
+
+  background: rgba(0, 180, 216, 0.09);
+
+  color: #00b4d8;
 }
 
+.whyIcon svg {
+  font-size: 34px !important;
+}
 
-/* ================= DESCRIPTION ================= */
+/* ================= CARD TITLE ================= */
+
+.whyCardTitle {
+  color: #142b45;
+
+  font-size: clamp(16px, 1.3vw, 19px) !important;
+  font-weight: 700 !important;
+
+  line-height: 1.4 !important;
+}
+
+/* ================= CARD DESCRIPTION ================= */
+
 .whyCardDesc {
-    font-size: 12.5px;
-    color: #666;
-    margin-top: 6px;
-    line-height: 1.5;
+  margin-top: 10px !important;
+
+  color: #687687;
+
+  font-size: 14px !important;
+  font-weight: 400 !important;
+
+  line-height: 1.7 !important;
 }
 
-/* ================= RESPONSIVE ================= */
-@media (max-width: 768px) {
-    .whyCard {
-        max-width: 100%;
-        height: 220px;
-    }
-    .whyTitle{
-        text-align: start;
-    }
-    .whySubtitle{
-        text-align: justify;
-    }
+/* ================= SEO CONTENT ================= */
+
+.whySeo {
+  max-width: 950px;
+
+  margin: 70px auto 0;
+  padding-top: 38px;
+
+  border-top: 1px solid #e5e9ed;
+
+  text-align: center;
 }
 
+.whySeoTitle {
+  margin-bottom: 13px !important;
 
+  color: #142b45;
 
-.iconClass {
-    font-size: 65px !important;
+  font-size: clamp(21px, 2.3vw, 27px) !important;
+  font-weight: 750 !important;
+
+  line-height: 1.4 !important;
+}
+
+.whySeoText {
+  margin: 0 auto !important;
+
+  color: #687687;
+
+  font-size: 15px !important;
+  font-weight: 400 !important;
+
+  line-height: 1.8 !important;
+}
+
+/* ================= LARGE SCREENS ================= */
+
+@media (min-width: 1400px) {
+  .whyGrid {
+    gap: 26px;
+  }
+
+  .whyContent {
+    padding: 30px 22px !important;
+  }
+}
+
+/* ================= TABLET ================= */
+
+@media (max-width: 1100px) {
+  .whyGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .whyCardTitle {
+    font-size: 18px !important;
+  }
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 600px) {
+  .whyWrapper {
+    padding: 60px 16px;
+  }
+
+  .whyHeader {
+    margin-bottom: 35px;
+    text-align: left;
+  }
+
+  .whyEyebrow {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .whyTitle {
+    font-size: 28px !important;
+    line-height: 1.3 !important;
+  }
+
+  .whyDivider {
+    margin: 16px 0;
+  }
+
+  .whySubtitle {
+    font-size: 15px !important;
+    line-height: 1.75 !important;
+    text-align: left;
+  }
+
+  .whyGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+
+  .whyCard {
+    min-height: auto;
+  }
+
+  .whyContent {
+    padding: 23px 20px !important;
+  }
+
+  .whyIcon {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 14px;
+  }
+
+  .whyIcon svg {
+    font-size: 31px !important;
+  }
+
+  .whyCardTitle {
+    font-size: 18px !important;
+  }
+
+  .whyCardDesc {
+    font-size: 14px !important;
+    line-height: 1.65 !important;
+  }
+
+  .whySeo {
+    margin-top: 50px;
+    padding-top: 30px;
+    text-align: left;
+  }
+
+  .whySeoTitle {
+    font-size: 22px !important;
+  }
+
+  .whySeoText {
+    font-size: 14px !important;
+    line-height: 1.75 !important;
+  }
+}
+
+/* ================= SMALL MOBILE ================= */
+
+@media (max-width: 380px) {
+  .whyWrapper {
+    padding: 50px 13px;
+  }
+
+  .whyTitle {
+    font-size: 26px !important;
+  }
+
+  .whyContent {
+    padding: 21px 16px !important;
+  }
+
+  .whyCardTitle {
+    font-size: 17px !important;
+  }
+
+  .whyCardDesc {
+    font-size: 13px !important;
+  }
+}
+
+/* ================= ACCESSIBILITY ================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .whyCard {
+    transition: none !important;
+  }
+
+  .whyCard:hover {
+    transform: none !important;
+  }
 }

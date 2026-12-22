@@ -1,6 +1,6 @@
 "use client";
 
-import "@/styles/StatsCounter.css";
+import "../styles/StatsCounter.css";
 
 import { Container, Box, Typography } from "@mui/material";
 import CountUp from "react-countup";

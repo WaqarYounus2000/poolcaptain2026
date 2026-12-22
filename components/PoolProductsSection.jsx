@@ -1,9 +1,8 @@
 "use client";
 
-import React from "react";
 import Link from "next/link";
 
-import "@/styles/PoolProductsSection.css";
+import "../styles/PoolProductsSection.css";
 
 import {
   Container,

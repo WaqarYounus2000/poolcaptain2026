@@ -1,123 +1,806 @@
-/* ================= SECTION ================= */
+/* =====================================================
+   POOL CAPTAIN
+   CUSTOM POOL SOLUTIONS
+   CLASSIC LUXURY DESIGN
+===================================================== */
+
+
+/* =====================================================
+   MAIN SECTION
+===================================================== */
 
 .custom_solution_section {
+    position: relative;
     width: 100%;
-    padding: 100px 20px;
-    background: linear-gradient(180deg, #f7fbff, #ffffff);
+
+    padding: clamp(75px, 9vw, 115px) 22px;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            180deg,
+            #f4f8fb 0%,
+            #ffffff 50%,
+            #f5f9fc 100%
+        );
 }
 
-/* ================= CONTAINER ================= */
+
+/* SUBTLE BACKGROUND DECORATION */
+
+.custom_solution_section::before {
+    content: "";
+
+    position: absolute;
+
+    top: -180px;
+    right: -160px;
+
+    width: 420px;
+    height: 420px;
+
+    border: 1px solid rgba(0, 119, 182, 0.07);
+
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+
+.custom_solution_section::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: -230px;
+    left: -170px;
+
+    width: 450px;
+    height: 450px;
+
+    border: 1px solid rgba(0, 119, 182, 0.06);
+
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+
+/* =====================================================
+   MAIN CONTAINER
+===================================================== */
 
 .custom_solution_container {
-    max-width: 1200px;
-    margin: auto;
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: 1240px;
+
+    margin: 0 auto;
 }
 
-/* ================= HEADER ================= */
+
+/* =====================================================
+   HEADER
+===================================================== */
 
 .custom_solution_header {
+    max-width: 900px;
+
+    margin: 0 auto 65px;
+
     text-align: center;
-    margin-bottom: 50px;
 }
 
-.custom_icon_box {
-    width: 70px;
-    height: 70px;
-    margin: auto;
-    background: linear-gradient(135deg, #207cc6, #39c4ff);
+
+/* TOP BRAND LINE */
+
+.custom_solution_topline {
     display: flex;
+
     align-items: center;
     justify-content: center;
-    border-radius: 18px;
-    font-size: 30px;
-    color: white;
-    margin-bottom: 20px;
-    box-shadow: 0 10px 25px rgba(32,124,198,0.3);
+
+    gap: 15px;
+
+    margin-bottom: 32px;
+
+    color: rgb(12, 59, 92);
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 3px;
 }
+
+
+.custom_solution_line {
+    width: 38px;
+    height: 1px;
+
+    background: rgb(12, 59, 92);
+}
+
+
+/* =====================================================
+   ICON BOX
+===================================================== */
+
+.custom_icon_box {
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 76px;
+    height: 76px;
+
+    margin: 0 auto 25px;
+
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            145deg,
+            #00243d,
+            #064b70
+        );
+
+    color: #d9bd8b;
+
+    font-size: 28px;
+
+    box-shadow:
+        0 12px 30px rgba(0, 35, 59, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+
+/* =====================================================
+   EYEBROW
+===================================================== */
+
+.custom_solution_eyebrow {
+    display: block;
+
+    margin-bottom: 15px;
+
+    color: #987d50;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 2.2px;
+    line-height: 1.6;
+}
+
+
+/* =====================================================
+   MAIN HEADING
+===================================================== */
 
 .custom_solution_header h2 {
-    font-size: clamp(28px, 4vw, 48px);
+    max-width: 850px;
+
+    margin: 0 auto;
+
+    color: #092d46;
+
+    font-family: inherit;
+
+    font-size: clamp(30px, 4vw, 47px);
+
     font-weight: 800;
-    color: #12344d;
+
+    line-height: 1.2;
+
+    letter-spacing: -1.1px;
 }
 
-.custom_solution_header p {
-    max-width: 750px;
-    margin: 15px auto;
-    font-size: 16px;
-    line-height: 2;
-    color: #5a6b7b;
+
+.custom_solution_header h2 span {
+    display: block;
+
+    margin-top: 7px;
+
+    color: #087eaa;
 }
+
+
+/* =====================================================
+   DESCRIPTION
+===================================================== */
+
+.custom_solution_header > p {
+    max-width: 760px;
+
+    margin: 23px auto 0;
+
+    color: #667687;
+
+    font-size: 15px;
+
+    font-weight: 400;
+
+    line-height: 1.95;
+}
+
+
+/* =====================================================
+   CONSULTATION MESSAGE
+===================================================== */
 
 .custom_subtext {
-    display: inline-block;
-    margin-top: 10px;
-    font-weight: 600;
-    color: #207cc6;
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    margin-top: 24px;
+
+    color: #153d57;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.2px;
 }
 
-/* ================= GRID ================= */
+
+.custom_subtext_dot {
+    width: 8px;
+    height: 8px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #00a6c9;
+
+    box-shadow:
+        0 0 0 4px rgba(0, 166, 201, 0.12);
+}
+
+
+/* =====================================================
+   CONTACT GRID
+===================================================== */
 
 .custom_solution_grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 20px;
-    margin-top: 40px;
+
+    grid-template-columns:
+        repeat(5, minmax(0, 1fr));
+
+    gap: 19px;
+
+    width: 100%;
 }
 
-/* ================= CARD ================= */
+
+/* =====================================================
+   CONTACT CARD
+===================================================== */
 
 .custom_card {
-    background: white;
-    border-radius: 18px;
-    padding: 30px 20px;
-    text-align: center;
-    text-decoration: none;
-    color: #12344d;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
-    transition: 0.3s ease;
     position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    min-width: 0;
+    min-height: 205px;
+
+    padding: 25px 21px 20px;
+
     overflow: hidden;
+
+    border: 1px solid #e4ebf0;
+
+    border-radius: 5px;
+
+    background: #ffffff;
+
+    color: #092d46;
+
+    text-decoration: none;
+
+    box-shadow:
+        0 8px 25px rgba(8, 45, 70, 0.045);
+
+    transition:
+        transform 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease,
+        background 0.35s ease;
 }
 
-.custom_card svg {
-    font-size: 35px;
-    margin-bottom: 12px;
+
+/* TOP GOLD ACCENT */
+
+.custom_card::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 0;
+    height: 3px;
+
+    background: rgb(12, 59, 92);
+
+    transition: width 0.35s ease;
 }
+
+
+/* CARD TOP */
+
+.custom_card_top {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+}
+
+
+/* =====================================================
+   CARD ICON
+===================================================== */
+
+.custom_card_icon_wrap {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 51px;
+    height: 51px;
+
+    border-radius: 4px;
+
+    background: #f0f5f8;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+
+.custom_card_icon {
+    font-size: 23px;
+
+    transition:
+        transform 0.3s ease;
+}
+
+
+/* BRAND ICON COLOURS */
+
+.whatsapp .custom_card_icon {
+    color: #25a95b;
+}
+
+.email .custom_card_icon {
+    color: #087eaa;
+}
+
+.facebook .custom_card_icon {
+    color: #1877f2;
+}
+
+.instagram .custom_card_icon {
+    color: #d94678;
+}
+
+.linkedin .custom_card_icon {
+    color: #0a66c2;
+}
+
+
+/* =====================================================
+   CARD ARROW
+===================================================== */
+
+.custom_card_arrow {
+    color: rgb(12, 59, 92);
+
+    font-size: 14px;
+
+    opacity: 0.65;
+
+    transition:
+        transform 0.3s ease,
+        opacity 0.3s ease;
+}
+
+
+/* =====================================================
+   CARD CONTENT
+===================================================== */
+
+.custom_card_content {
+    margin-top: 30px;
+}
+
 
 .custom_card h3 {
-    font-size: 18px;
-    margin-bottom: 8px;
+    margin: 0 0 9px;
+
+    color: #092d46;
+
+    font-size: 17px;
+
+    font-weight: 800;
+
+    line-height: 1.4;
 }
+
 
 .custom_card p {
-    font-size: 13px;
-    color: #5b6b7a;
+    margin: 0;
+
+    color: #718091;
+
+    font-size: 12px;
+
+    font-weight: 400;
+
+    line-height: 1.75;
 }
 
-/* HOVER */
+
+/* =====================================================
+   BOTTOM CARD ACCENT
+===================================================== */
+
+.custom_card_bottom_line {
+    display: block;
+
+    width: 32px;
+    height: 1px;
+
+    margin-top: 18px;
+
+    background: rgb(12, 59, 92);
+
+    opacity: 0.65;
+
+    transition:
+        width 0.35s ease,
+        opacity 0.35s ease;
+}
+
+
+/* =====================================================
+   HOVER EFFECT
+===================================================== */
+
 .custom_card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+    transform: translateY(-7px);
+
+
+    background: #ffffff;
+
+    box-shadow:
+        0 18px 40px rgba(8, 45, 70, 0.10);
 }
 
-/* ================= BRAND COLORS ================= */
 
-.whatsapp svg { color: #25D366; }
-.email svg { color: #207cc6; }
-.facebook svg { color: #1877F2; }
-.instagram svg { color: #E1306C; }
-.linkedin svg { color: #0A66C2; }
+.custom_card:hover::before {
+    width: 100%;
+}
 
-/* ================= MOBILE ================= */
 
-@media (max-width: 768px) {
+.custom_card:hover .custom_card_icon_wrap {
+    background: #eaf4f8;
 
-    .custom_solution_section {
-        padding: 70px 15px;
+    transform: translateY(-2px);
+}
+
+
+.custom_card:hover .custom_card_arrow {
+    transform: translateX(5px);
+
+    opacity: 1;
+}
+
+
+.custom_card:hover .custom_card_bottom_line {
+    width: 65px;
+
+    opacity: 1;
+}
+
+
+/* =====================================================
+   KEYBOARD ACCESSIBILITY
+===================================================== */
+
+.custom_card:focus-visible {
+    outline: 3px solid #00b4d8;
+
+    outline-offset: 5px;
+}
+
+
+/* =====================================================
+   BOTTOM BRAND MESSAGE
+===================================================== */
+
+.custom_solution_footer {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 20px;
+
+    margin-top: 55px;
+}
+
+
+.custom_solution_footer p {
+    margin: 0;
+
+    color: #718091;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.2px;
+
+    line-height: 1.7;
+
+    text-align: center;
+
+    text-transform: uppercase;
+}
+
+
+.custom_footer_decoration {
+    width: 45px;
+    height: 1px;
+
+    flex-shrink: 0;
+
+    background: rgb(12, 59, 92);
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 1050px) {
+
+    .custom_solution_grid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+        max-width: 850px;
+
+        margin: 0 auto;
     }
 
     .custom_card {
-        padding: 25px 15px;
+        min-height: 190px;
     }
+
+}
+
+
+/* =====================================================
+   SMALL TABLET
+===================================================== */
+
+@media (max-width: 700px) {
+
+    .custom_solution_section {
+        padding: 75px 20px;
+    }
+
+    .custom_solution_header {
+        margin-bottom: 45px;
+    }
+
+    .custom_solution_grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 15px;
+    }
+
+    .custom_card {
+        min-height: 185px;
+
+        padding: 22px 17px 18px;
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 480px) {
+
+    .custom_solution_section {
+        padding: 65px 16px;
+    }
+
+    .custom_solution_header {
+        margin-bottom: 38px;
+    }
+
+    .custom_solution_topline {
+        gap: 10px;
+
+        margin-bottom: 25px;
+
+        font-size: 9px;
+
+        letter-spacing: 2px;
+    }
+
+    .custom_solution_line {
+        width: 25px;
+    }
+
+    .custom_icon_box {
+        width: 65px;
+        height: 65px;
+
+        margin-bottom: 21px;
+
+        font-size: 24px;
+    }
+
+    .custom_solution_eyebrow {
+        font-size: 10px;
+
+        letter-spacing: 1.5px;
+    }
+
+    .custom_solution_header h2 {
+        font-size: 29px;
+
+        line-height: 1.28;
+
+        letter-spacing: -0.6px;
+    }
+
+    .custom_solution_header h2 span {
+        margin-top: 5px;
+    }
+
+    .custom_solution_header > p {
+        margin-top: 18px;
+
+        font-size: 13px;
+
+        line-height: 1.9;
+    }
+
+    .custom_subtext {
+        margin-top: 20px;
+
+        font-size: 12px;
+    }
+
+    .custom_solution_grid {
+        gap: 12px;
+    }
+
+    .custom_card {
+        min-height: 170px;
+
+        padding: 18px 13px 16px;
+
+        border-radius: 4px;
+    }
+
+    .custom_card_icon_wrap {
+        width: 43px;
+        height: 43px;
+    }
+
+    .custom_card_icon {
+        font-size: 20px;
+    }
+
+    .custom_card_content {
+        margin-top: 22px;
+    }
+
+    .custom_card h3 {
+        font-size: 15px;
+    }
+
+    .custom_card p {
+        font-size: 11px;
+
+        line-height: 1.65;
+    }
+
+    .custom_card_arrow {
+        font-size: 12px;
+    }
+
+    .custom_solution_footer {
+        gap: 10px;
+
+        margin-top: 40px;
+    }
+
+    .custom_solution_footer p {
+        font-size: 9px;
+
+        letter-spacing: 0.7px;
+    }
+
+    .custom_footer_decoration {
+        width: 20px;
+    }
+
+}
+
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 350px) {
+
+    .custom_solution_grid {
+        grid-template-columns: 1fr;
+
+        max-width: 300px;
+    }
+
+    .custom_card {
+        min-height: 155px;
+
+        padding: 20px;
+    }
+
+}
+
+
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .custom_card,
+    .custom_card::before,
+    .custom_card_icon_wrap,
+    .custom_card_icon,
+    .custom_card_arrow,
+    .custom_card_bottom_line {
+        transition: none !important;
+    }
+
+    .custom_card:hover {
+        transform: none;
+    }
+
 }

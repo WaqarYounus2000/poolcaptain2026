@@ -1,13 +1,10 @@
 import ProductsClient from "./ProductsClient.jsx";
-import CategoryCard from "@/components/CategoryCard";
 import connectDB from "@/lib/mongodb";
 import Category from "@/models/Category";
-import BrandSlider from "@/components/BrandSlider";
 import FAQComponent from "@/components/FAQComponent";
 import { poolproductsfaqs } from "@/data/poolproductsfaqs";
 import CustomPoolSolutions from "@/components/CustomPoolSolutions";
 
-import styles from "./ProductsClient.module.css";
 
 export const dynamic = "force-dynamic";
 

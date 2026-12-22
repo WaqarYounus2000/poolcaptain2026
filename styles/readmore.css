@@ -1,55 +1,158 @@
-.readMoreBtn{
-    display:inline-flex;
-    align-items:center;
-    gap:5px;
+/* =========================================
+   POOL CAPTAIN
+   PREMIUM READ MORE BUTTON
+========================================= */
 
-    margin-left:8px;
-
-    padding:6px 14px;
-
-    border:none;
-    border-radius:30px;
-
-    background:linear-gradient(135deg,#0ea5e9,#2563eb);
-
-    color:#fff;
-
-    font-size:13px;
-    font-weight:600;
-
-    cursor:pointer;
-
-    transition:all .3s ease;
-
-    box-shadow:0 4px 12px rgba(37,99,235,.18);
+.serviceContentText {
+    color: inherit;
+    line-height: inherit;
 }
 
-.readMoreBtn:hover{
-    transform:translateY(-2px);
 
-    background:linear-gradient(135deg,#0284c7,#1d4ed8);
+/* =========================================
+   READ MORE BUTTON
+========================================= */
 
-    box-shadow:0 8px 18px rgba(37,99,235,.25);
+.readMoreBtn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    margin-left: 9px;
+
+    padding: 5px 12px;
+
+    border: 1px solid rgba(185, 154, 103, 0.55);
+
+    border-radius: 3px;
+
+    background: #f4f8fb;
+
+    color: #075477;
+
+    font-family: inherit;
+
+    font-size: 12px;
+
+    font-weight: 750;
+
+    letter-spacing: 0.2px;
+
+    line-height: 1.5;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    vertical-align: middle;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
-.readMoreBtn:active{
-    transform:translateY(0);
+
+/* =========================================
+   HOVER
+========================================= */
+
+.readMoreBtn:hover {
+    background: #092d46;
+
+    color: #ffffff;
+
+    border-color: rgb(12, 59, 92);
+
+    box-shadow:
+        0 4px 12px rgba(8, 45, 70, 0.13);
+
+    transform: translateY(-1px);
 }
 
-.readMoreBtn svg{
-    font-size:11px;
-    transition:.3s;
+
+/* =========================================
+   ICON
+========================================= */
+
+.readMoreBtn svg {
+    flex-shrink: 0;
+
+    font-size: 10px;
+
+    color: rgb(12, 59, 92);
+
+    transition:
+        transform 0.25s ease;
 }
 
-.readMoreBtn:hover svg{
-    transform:translateX(3px);
+
+
+.readMoreBtn:hover svg {
+    transform: translateX(3px);
+    
 }
 
-@media(max-width:768px){
 
-.readMoreBtn{
-    padding:5px 12px;
-    font-size:12px;
+/* =========================================
+   ACTIVE
+========================================= */
+
+.readMoreBtn:active {
+    transform: translateY(0);
 }
+
+
+/* =========================================
+   KEYBOARD ACCESSIBILITY
+========================================= */
+
+.readMoreBtn:focus-visible {
+    outline: 3px solid #00b4d8;
+
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .readMoreBtn {
+        gap: 5px;
+
+        padding: 5px 10px;
+
+        font-size: 11px;
+    }
+
+    .readMoreBtn svg {
+        font-size: 9px;
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .readMoreBtn,
+    .readMoreBtn svg {
+        transition: none;
+    }
+
+    .readMoreBtn:hover {
+        transform: none;
+    }
 
 }
