@@ -1,60 +1,282 @@
-/* ================= SECTION ================= */
+/* ==========================================
+   POOL CAPTAIN - STATS COUNTER
+   CLASSIC LUXURY DESIGN
+   RESPONSIVE + SEO FRIENDLY
+========================================== */
+
 .statsSection {
-  padding: 90px 0;
+  width: 100%;
+  padding: clamp(55px, 7vw, 90px) 0;
   text-align: center;
-  background: linear-gradient(135deg, #eaf6ff, #ffffff);
+
+  /* KEEPING THE ORIGINAL LIGHT BLUE GRADIENT */
+  background: linear-gradient(
+    135deg,
+    #eaf6ff 0%,
+    #ffffff 100%
+  );
+
+  overflow: hidden;
 }
 
-/* ================= HEADER ================= */
+/* ==========================================
+   SECTION HEADER
+========================================== */
+
 .statsHeader {
-  max-width: 800px;
-  margin: auto;
-  margin-bottom: 50px;
+  max-width: 850px;
+  margin: 0 auto clamp(38px, 5vw, 55px);
+}
+
+.statsEyebrow {
+  display: block;
+  margin-bottom: 13px;
+
+  color: #00b4d8;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
 }
 
 .statsTitle {
+  font-size: clamp(25px, 3.2vw, 36px) !important;
+  line-height: 1.25 !important;
+  font-weight: 800 !important;
+  color: #142b45;
+  margin-bottom: 15px !important;
+}
 
-  font-size: 32px !important;
-  font-weight: 700 !important;
-  background: linear-gradient(90deg, #0077b6, #00b4d8);
-  -webkit-text-fill-color: transparent;
-  -webkit-background-clip: text
+.statsDivider {
+  width: 58px;
+  height: 3px;
+  margin: 0 auto 18px;
+  background: #00b4d8;
+  border-radius: 2px;
 }
 
 .statsSub {
-  color: #0a3d62;
-  margin: 15px 0 !important;
-  font-size: 36px !important;
-  font-weight: 700 !important;
-  line-height: 1.2 !important;
+  max-width: 750px;
+  margin: 0 auto !important;
+
+  color: #687687;
+  font-size: clamp(15px, 1.5vw, 17px) !important;
+  font-weight: 400 !important;
+  line-height: 1.75 !important;
 }
 
-/* ================= CARD ================= */
+/* ==========================================
+   STATISTICS GRID
+========================================== */
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 24px;
+  width: 100%;
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+/* ==========================================
+   STATISTICS CARD
+========================================== */
+
 .statsCard {
-  padding: 35px;
-  border-radius: 20px !important;
+  position: relative;
+
+  min-width: 0;
+  min-height: 215px;
+  padding: 30px 20px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
   text-align: center;
-  background: rgba(255, 255, 255, 0.7) !important;
-  backdrop-filter: blur(12px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08) !important;
-  transition: all 0.3s ease;
+
+  background: #ffffff;
+  border: 1px solid #e8ebef;
+  border-bottom: 3px solid #00b4d8;
+  border-radius: 12px;
+
+  box-shadow: 0 8px 25px rgba(20, 43, 69, 0.045);
+
+  transition:
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
 }
 
 .statsCard:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 15px 40px rgba(0, 180, 216, 0.25) !important;
+  border-color: transparent;
+  box-shadow: 0 14px 32px rgba(20, 43, 69, 0.09);
+  cursor: pointer;;
 }
 
-/* ================= NUMBER ================= */
+/* ==========================================
+   ANIMATED NUMBER
+========================================== */
+
 .statsNumber {
-  font-size: 38px !important;
-  font-weight: 900 !important;
-  color: #0077b6;
+  margin: 0 0 12px !important;
+
+  color: #00b4d8;
+  font-size: clamp(34px, 3.5vw, 46px) !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+  letter-spacing: -1px;
 }
 
-/* ================= LABEL ================= */
+/* ==========================================
+   STATISTIC TITLE
+========================================== */
+
 .statsLabel {
-  margin-top: 5px;
-  color: #555;
-  font-weight: 500;
+  margin: 0 0 10px !important;
+
+  color: #142b45;
+  font-size: clamp(15px, 1.5vw, 18px) !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+}
+
+/* ==========================================
+   STATISTIC DESCRIPTION
+========================================== */
+
+.statsDescription {
+  max-width: 235px;
+  margin: 0 auto !important;
+
+  color: #687687;
+  font-size: 14px !important;
+  line-height: 1.65 !important;
+  font-weight: 400 !important;
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 900px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 650px;
+  }
+
+  .statsCard {
+    min-height: 195px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+  .statsSection {
+    padding: 50px 0;
+  }
+
+  .statsHeader {
+    margin-bottom: 32px;
+    padding: 0 8px;
+  }
+
+  .statsEyebrow {
+    font-size: 11px;
+    letter-spacing: 1.7px;
+  }
+
+  .statsTitle {
+    font-size: 25px !important;
+    line-height: 1.3 !important;
+  }
+
+  .statsSub {
+    font-size: 15px !important;
+    line-height: 1.65 !important;
+  }
+
+  .statsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+  }
+
+  .statsCard {
+    min-height: 180px;
+    padding: 22px 10px;
+    border-radius: 10px;
+  }
+
+  .statsNumber {
+    font-size: 32px !important;
+    margin-bottom: 9px !important;
+  }
+
+  .statsLabel {
+    font-size: 14px !important;
+    margin-bottom: 8px !important;
+  }
+
+  .statsDescription {
+    font-size: 12px !important;
+    line-height: 1.55 !important;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 360px) {
+  .statsGrid {
+    gap: 10px;
+  }
+
+  .statsCard {
+    padding: 18px 8px;
+    min-height: 170px;
+  }
+
+  .statsNumber {
+    font-size: 28px !important;
+  }
+
+  .statsLabel {
+    font-size: 13px !important;
+  }
+
+  .statsDescription {
+    font-size: 11px !important;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .statsCard {
+    transition: none;
+  }
 }

@@ -1,204 +1,441 @@
-/* ================= WRAPPER ================= */
+/* ==========================================
+   POOL CAPTAIN
+   COMMERCIAL & RESIDENTIAL MAINTENANCE
+   CLASSIC LUXURY DESIGN
+========================================== */
+
+/* ================= SECTION WRAPPER ================= */
+
 .maintenanceWrapper {
   position: relative;
-  padding: 100px 0;
+  width: 100%;
+
+  padding: clamp(65px, 8vw, 100px) 0;
+
   overflow: hidden;
 
   background-image: url("/images/poolServices/premiumpoolbg.jpg");
   background-size: cover;
   background-position: center;
+  background-repeat: no-repeat;
   background-attachment: fixed;
 }
 
-/* ================= OVERLAY ================= */
+/* ================= BACKGROUND OVERLAY ================= */
+
 .maintenanceOverlay {
   position: absolute;
   inset: 0;
+
   background: linear-gradient(
-    to bottom,
-    rgba(0, 25, 45, 0.88),
-    rgba(0, 45, 75, 0.82)
+    135deg,
+    #001628f5,
+    #0077b6c7
   );
+
+  z-index: 1;
 }
 
-/* ================= CONTENT ================= */
+/* ================= CONTENT CONTAINER ================= */
+
 .maintenanceContainer {
   position: relative;
   z-index: 2;
 }
 
-/* ================= HEADER ================= */
+/* ================= SECTION HEADER ================= */
+
 .maintenanceHeader {
+  width: 100%;
+  max-width: 900px;
+
+  margin: 0 auto 48px;
+
   text-align: center;
-  max-width: 950px;
-  margin: 0 auto 70px auto;
+}
+
+.maintenanceEyebrow {
+  display: block;
+
+  margin-bottom: 14px;
+
+  color: #00b4d8;
+
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+  line-height: 1.5;
 }
 
 .maintenanceTitle {
-  font-size: 38px !important;
+  margin-bottom: 0 !important;
+
+  color: #ffffff;
+
+  font-size: clamp(27px, 3.4vw, 39px) !important;
   font-weight: 800 !important;
-  color: white;
+
   line-height: 1.3 !important;
+  letter-spacing: -0.4px;
+}
+
+.maintenanceDivider {
+  width: 58px;
+  height: 3px;
+
+  margin: 18px auto;
+
+  background: #00b4d8;
+  border-radius: 2px;
 }
 
 .maintenanceSubtitle {
-  margin-top: 18px !important;
-  font-size: 15px !important;
-  color: rgba(255,255,255,0.85);
-  line-height: 1.9 !important;
- 
+  max-width: 760px;
+
+  margin: 0 auto !important;
+
+  color: rgba(255, 255, 255, 0.88);
+
+  font-size: clamp(15px, 1.4vw, 17px) !important;
+  font-weight: 400 !important;
+
+  line-height: 1.8 !important;
 }
 
-/* ================= CARD ================= */
-.maintenanceCard {
+/* ================= SERVICE GRID ================= */
+
+.maintenanceGrid {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 23px;
+
   width: 100%;
-  max-width: 350px;
-  height: 280px;
+  align-items: stretch;
+}
 
-  margin: auto;
+/* ================= SERVICE CARD ================= */
 
-  border-radius: 24px !important;
+.maintenanceCard {
+  min-width: 0;
+  min-height: 245px;
 
-  background: rgba(255,255,255,0.08) !important;
-  backdrop-filter: blur(14px);
-
-  border: 1px solid rgba(255,255,255,0.08);
-
-  box-shadow: 0 10px 35px rgba(0,0,0,0.2) !important;
-
-  transition: all 0.35s ease !important;
+  padding: 30px 24px;
 
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
 
   text-align: center;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e9ed;
+  
+
+  border-radius: 12px;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
 }
 
 .maintenanceCard:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 18px 45px rgba(0,180,216,0.25) !important;
+  transform: translateY(-5px);
+
+  border-color: transparent;
+  cursor: pointer;
+
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.17);
 }
 
-/* ================= CARD CONTENT ================= */
-.maintenanceContent {
-  padding: 25px !important;
-}
+/* ================= SERVICE ICON ================= */
 
-/* ================= ICON ================= */
 .maintenanceIcon {
-  width: 80px;
-  height: 80px;
+  width: 62px;
+  height: 62px;
 
-  margin: 0 auto 18px auto;
+  flex-shrink: 0;
 
-  border-radius: 50%;
-
-  background: rgba(0,180,216,0.12);
+  margin-bottom: 17px;
 
   display: flex;
   align-items: center;
   justify-content: center;
+
+  border-radius: 14px;
+
+  background: rgba(0, 180, 216, 0.09);
+
+  color: #00b4d8;
 }
 
 .maintenanceIcon svg {
-  font-size: 42px !important;
-  color: #4fd1ff;
+  font-size: 34px;
 }
 
-/* ================= CARD TITLE ================= */
+/* ================= SERVICE TITLE ================= */
+
 .maintenanceCardTitle {
-  font-size: 18px !important;
+  margin-bottom: 10px !important;
+
+  color: #142b45;
+
+  font-size: clamp(17px, 1.5vw, 19px) !important;
   font-weight: 700 !important;
-  color: white;
+
+  line-height: 1.4 !important;
 }
 
-/* ================= CARD DESCRIPTION ================= */
+/* ================= SERVICE DESCRIPTION ================= */
+
 .maintenanceCardDesc {
-  margin-top: 10px !important;
-  font-size: 13px !important;
-  color: rgba(255,255,255,0.82);
+  max-width: 330px;
+
+  margin: 0 auto !important;
+
+  color: #687687;
+
+  font-size: 14px !important;
+  font-weight: 400 !important;
+
   line-height: 1.7 !important;
 }
 
-/* ================= SEO SECTION ================= */
+/* ================= SEO CONTENT ================= */
+
 .seoSection {
-  margin-top: 90px;
+  max-width: 950px;
+
+  margin: 65px auto 0;
+  padding-top: 38px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+
   text-align: center;
-  max-width: 1000px;
-  margin-left: auto;
-  margin-right: auto;
 }
 
 .seoHeading {
-  font-size: 30px !important;
+  margin-bottom: 15px !important;
+
+  color: #ffffff !important;
+
+  font-size: clamp(23px, 2.6vw, 30px) !important;
   font-weight: 800 !important;
-  color: white !important;
+
+  line-height: 1.35 !important;
 }
 
 .seoText {
-  margin-top: 20px !important;
-  font-size: 20px !important;
-  color: rgba(255,255,255,0.88) !important;
-  line-height: 2 !important;
-  text-align: justify;
+  max-width: 850px;
+
+  margin: 0 auto !important;
+
+  color: rgba(255, 255, 255, 0.88);
+
+  font-size: 15px !important;
+  font-weight: 400 !important;
+
+  line-height: 1.8 !important;
 }
 
-/* ================= BUTTON ================= */
+/* ================= CALL TO ACTION ================= */
+
 .maintenanceBtn {
-  margin-top: 30px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 
-  background: linear-gradient(135deg, #00b4d8, #0077b6) !important;
-  color: white !important;
+  margin-top: 27px;
+  padding: 14px 28px;
 
-  padding: 12px 28px !important;
+  color: #ffffff;
+  background: #142b45;
 
-  border-radius: 50px !important;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 5px;
 
-  font-size: 14px !important;
-  font-weight: 700 !important;
+  font-size: 14px;
+  font-weight: 700;
 
-  text-transform: none !important;
+  text-decoration: none;
+  text-align: center;
 
-  transition: all 0.3s ease !important;
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .maintenanceBtn:hover {
-  transform: scale(1.05);
-  box-shadow: 0 12px 35px rgba(0,180,216,0.35);
+  color: #ffffff;
+  background: #00b4d8;
+
+  transform: translateY(-3px);
+
+  box-shadow: 0 8px 22px rgba(0, 180, 216, 0.25);
 }
 
-/* ================= RESPONSIVE ================= */
-@media (max-width: 768px) {
+.maintenanceBtn:focus-visible {
+  outline: 3px solid #00b4d8;
+  outline-offset: 4px;
+}
 
+/* ================= TABLET ================= */
+
+@media (max-width: 900px) {
   .maintenanceWrapper {
-    padding: 70px 15px;
     background-attachment: scroll;
   }
 
+  .maintenanceGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 19px;
+  }
+
+  .maintenanceCard {
+    min-height: 235px;
+    padding: 27px 20px;
+  }
+
+  .maintenanceHeader {
+    margin-bottom: 40px;
+  }
+
+  .seoSection {
+    margin-top: 55px;
+  }
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 600px) {
+  .maintenanceWrapper {
+    padding: 55px 0;
+    background-attachment: scroll;
+  }
+
+  .maintenanceHeader {
+    margin-bottom: 32px;
+    padding: 0 5px;
+    text-align: left;
+  }
+
+  .maintenanceEyebrow {
+    font-size: 10px;
+    letter-spacing: 1.2px;
+  }
+
   .maintenanceTitle {
-    font-size: 28px !important;
-    text-align: start;
+    font-size: 26px !important;
+    line-height: 1.35 !important;
+  }
+
+  .maintenanceDivider {
+    margin: 16px 0;
   }
 
   .maintenanceSubtitle {
     font-size: 14px !important;
+    line-height: 1.75 !important;
+    text-align: left;
+  }
+
+  .maintenanceGrid {
+    grid-template-columns: 1fr;
+    gap: 15px;
   }
 
   .maintenanceCard {
-    max-width: 100%;
-    height: auto;
-    min-height: 260px;
+    min-height: auto;
+    padding: 25px 20px;
+  }
+
+  .maintenanceIcon {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 14px;
+  }
+
+  .maintenanceIcon svg {
+    font-size: 31px;
+  }
+
+  .maintenanceCardTitle {
+    font-size: 17px !important;
+  }
+
+  .maintenanceCardDesc {
+    font-size: 13px !important;
+    line-height: 1.7 !important;
+  }
+
+  .seoSection {
+    margin-top: 45px;
+    padding-top: 30px;
+    text-align: left;
   }
 
   .seoHeading {
-    font-size: 24px !important;
+    font-size: 22px !important;
   }
 
   .seoText {
     font-size: 14px !important;
+    line-height: 1.75 !important;
   }
-  .maintenanceSubtitle{
-    text-align: justify;
+
+  .maintenanceBtn {
+    width: 100%;
+    max-width: 310px;
+
+    padding: 13px 18px;
+    margin-top: 23px;
+
+    font-size: 14px;
+  }
+}
+
+/* ================= SMALL MOBILE ================= */
+
+@media (max-width: 380px) {
+  .maintenanceWrapper {
+    padding: 48px 0;
+  }
+
+  .maintenanceTitle {
+    font-size: 24px !important;
+  }
+
+  .maintenanceCard {
+    padding: 22px 16px;
+  }
+
+  .maintenanceCardTitle {
+    font-size: 16px !important;
+  }
+
+  .maintenanceCardDesc {
+    font-size: 13px !important;
+  }
+}
+
+/* ================= REDUCED MOTION ================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .maintenanceCard,
+  .maintenanceBtn {
+    transition: none;
+  }
+
+  .maintenanceCard:hover,
+  .maintenanceBtn:hover {
+    transform: none;
   }
 }

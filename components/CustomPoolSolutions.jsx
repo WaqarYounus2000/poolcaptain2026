@@ -2,7 +2,6 @@
 
 import "../styles/CustomPoolSolutions.css";
 
-import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
 import {
@@ -12,89 +11,95 @@ import {
   FaInstagram,
   FaLinkedin,
   FaCogs,
+  FaArrowRight,
 } from "react-icons/fa";
+
+const contactOptions = [
+  {
+    title: "WhatsApp",
+    description: "Discuss your swimming pool project directly.",
+    href: "https://wa.me/923002538642",
+    icon: FaWhatsapp,
+    className: "whatsapp",
+    external: true,
+    label: "Contact Pool Captain on WhatsApp",
+  },
+  {
+    title: "Email Us",
+    description: "Send your project requirements and enquiries.",
+    href: "mailto:info@poolcaptain.pk",
+    icon: FaEnvelope,
+    className: "email",
+    external: false,
+    label: "Email Pool Captain",
+  },
+  {
+    title: "Facebook",
+    description: "Explore our company updates and activities.",
+    href: "https://www.facebook.com/PoolCont/photos/",
+    icon: FaFacebook,
+    className: "facebook",
+    external: true,
+    label: "Visit Pool Captain on Facebook",
+  },
+  {
+    title: "Instagram",
+    description: "Discover swimming pool projects and ideas.",
+    href: "https://www.instagram.com/poolcaptain0/",
+    icon: FaInstagram,
+    className: "instagram",
+    external: true,
+    label: "Visit Pool Captain on Instagram",
+  },
+  {
+    title: "LinkedIn",
+    description: "Connect with our professional network.",
+    href: "https://linkedin.com/poolcaptain",
+    icon: FaLinkedin,
+    className: "linkedin",
+    external: true,
+    label: "Visit Pool Captain on LinkedIn",
+  },
+];
 
 export default function CustomPoolSolution() {
   const shouldReduceMotion = useReducedMotion();
-
-  const contactOptions = [
-    {
-      title: "WhatsApp",
-      description: "Quick response on WhatsApp",
-      href: "https://wa.me/923002538642",
-      icon: FaWhatsapp,
-      className: "whatsapp",
-      external: true,
-      label: "Contact Pool Captain on WhatsApp",
-    },
-    {
-      title: "Email Us",
-      description: "Send your project details",
-      href: "mailto:info@poolcaptain.pk",
-      icon: FaEnvelope,
-      className: "email",
-      external: false,
-      label: "Email Pool Captain",
-    },
-    {
-      title: "Facebook",
-      description: "Follow our updates",
-      href: "https://www.facebook.com/PoolCont/photos/",
-      icon: FaFacebook,
-      className: "facebook",
-      external: true,
-      label: "Visit Pool Captain on Facebook",
-    },
-    {
-      title: "Instagram",
-      description: "See our projects",
-      href: "https://www.instagram.com/poolcaptain0/",
-      icon: FaInstagram,
-      className: "instagram",
-      external: true,
-      label: "Visit Pool Captain on Instagram",
-    },
-    {
-      title: "LinkedIn",
-      description: "Professional profile",
-      href: "https://linkedin.com/poolcaptain",
-      icon: FaLinkedin,
-      className: "linkedin",
-      external: true,
-      label: "Visit Pool Captain on LinkedIn",
-    },
-  ];
 
   return (
     <section
       className="custom_solution_section"
       aria-labelledby="custom-solution-heading"
     >
-      <motion.div
-        className="custom_solution_container"
-        initial={
-          shouldReduceMotion
-            ? false
-            : {
-                opacity: 0,
-                y: 30,
-              }
-        }
-        whileInView={{
-          opacity: 1,
-          y: 0,
-        }}
-        transition={{
-          duration: shouldReduceMotion ? 0 : 0.7,
-        }}
-        viewport={{
-          once: true,
-          amount: 0.15,
-        }}
-      >
-        {/* SECTION HEADING */}
+      <div className="custom_solution_container">
 
-        <div className="custom_solution_header">
+        {/* SECTION INTRODUCTION */}
+
+        <motion.div
+          className="custom_solution_header"
+          initial={
+            shouldReduceMotion
+              ? false
+              : { opacity: 0, y: 25 }
+          }
+          whileInView={{
+            opacity: 1,
+            y: 0,
+          }}
+          transition={{
+            duration: shouldReduceMotion ? 0 : 0.7,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          viewport={{
+            once: true,
+            amount: 0.2,
+          }}
+        >
+
+          <div className="custom_solution_topline">
+            <span className="custom_solution_line" />
+            <span>POOL CAPTAIN</span>
+            <span className="custom_solution_line" />
+          </div>
 
           <div
             className="custom_icon_box"
@@ -108,28 +113,47 @@ export default function CustomPoolSolution() {
           </span>
 
           <h2 id="custom-solution-heading">
-            Custom Swimming Pool & Spa Solutions
+            Beyond Standard Pool Solutions.
+            <span> Engineered Around Your Vision.</span>
           </h2>
 
           <p>
-            If your required service is not listed in our swimming pool,
-            spa, sauna or steam room services, our team can discuss
-            customized engineering solutions for your project.
-            Contact Pool Captain in Karachi for swimming pool
-            consultation and project guidance.
+            Every swimming pool project has its own requirements.
+            Whether you need a customized swimming pool, jacuzzi,
+            spa, sauna, steam room or specialized water treatment
+            solution, our team is ready to discuss your project
+            and provide professional guidance.
           </p>
 
-          <span className="custom_subtext">
-            Contact us for a free consultation and project guidance.
-          </span>
+          <div className="custom_subtext">
+            <span className="custom_subtext_dot" />
+            Let's discuss your next project.
+          </div>
 
-        </div>
+        </motion.div>
 
-        {/* CONTACT OPTIONS */}
+        {/* CONTACT CARDS */}
 
-        <nav
+        <motion.nav
           className="custom_solution_grid"
           aria-label="Contact Pool Captain and social media profiles"
+          initial={
+            shouldReduceMotion
+              ? false
+              : { opacity: 0, y: 25 }
+          }
+          whileInView={{
+            opacity: 1,
+            y: 0,
+          }}
+          transition={{
+            duration: shouldReduceMotion ? 0 : 0.7,
+            delay: shouldReduceMotion ? 0 : 0.1,
+          }}
+          viewport={{
+            once: true,
+            amount: 0.1,
+          }}
         >
 
           {contactOptions.map((option) => {
@@ -141,7 +165,9 @@ export default function CustomPoolSolution() {
                 href={option.href}
                 className={`custom_card ${option.className}`}
                 aria-label={option.label}
-                target={option.external ? "_blank" : undefined}
+                target={
+                  option.external ? "_blank" : undefined
+                }
                 rel={
                   option.external
                     ? "noopener noreferrer"
@@ -149,26 +175,54 @@ export default function CustomPoolSolution() {
                 }
               >
 
-                <Icon
-                  className="custom_card_icon"
-                  aria-hidden="true"
-                />
+                <div className="custom_card_top">
 
-                <h3>
-                  {option.title}
-                </h3>
+                  <div className="custom_card_icon_wrap">
+                    <Icon
+                      className="custom_card_icon"
+                      aria-hidden="true"
+                    />
+                  </div>
 
-                <p>
-                  {option.description}
-                </p>
+                  <FaArrowRight
+                    className="custom_card_arrow"
+                    aria-hidden="true"
+                  />
+
+                </div>
+
+                <div className="custom_card_content">
+
+                  <h3>{option.title}</h3>
+
+                  <p>{option.description}</p>
+
+                </div>
+
+                <span className="custom_card_bottom_line" />
 
               </a>
             );
           })}
 
-        </nav>
+        </motion.nav>
 
-      </motion.div>
+        {/* BOTTOM BRAND MESSAGE */}
+
+        <div className="custom_solution_footer">
+
+          <span className="custom_footer_decoration" />
+
+          <p>
+            Professional Swimming Pool Construction,
+            Equipment & Maintenance
+          </p>
+
+          <span className="custom_footer_decoration" />
+
+        </div>
+
+      </div>
     </section>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import "@/styles/WhyChoosePoolCaptain.css";
+import "../styles/WhyChoosePoolCaptain.css";
 
 import {
   Container,

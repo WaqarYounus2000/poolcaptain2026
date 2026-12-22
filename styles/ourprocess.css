@@ -1,124 +1,33 @@
-/* ================= OUR PROCESS SECTION ================= */
+
+/* =====================================================
+   POOL CAPTAIN – OUR PROFESSIONAL PROCESS
+   Responsive | SEO-friendly | Accessibility optimized
+===================================================== */
+
+/* ================= SECTION ================= */
 
 .process_section {
     padding: 90px 20px;
     background: linear-gradient(180deg, #ffffff, #f6fbff);
+    position: relative;
 }
+
+/* ================= HEADER ================= */
 
 .process_header {
     text-align: center;
-    margin-bottom: 60px;
+    margin: 0 auto 60px;
+    max-width: 850px;
 }
-
-.process_header h2 {
-    font-size: 40px;
-    font-weight: 800;
-    color: #0c3b5c;
-}
-
-.process_header p {
-    font-size: 16px;
-    color: #555;
-    max-width: 750px;
-    margin: auto;
-    line-height: 1.8;
-}
-
-/* GRID */
-.process_grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-    max-width: 1200px;
-    margin: auto;
-}
-
-/* CARD */
-.process_card {
-    background: white;
-    padding: 30px;
-    border-radius: 18px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
-    transition: 0.3s;
-    position: relative;
-    overflow: hidden;
-}
-
-/* TOP COLOR BAR */
-.process_card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 4px;
-    background: linear-gradient(90deg, #207cc6, #4fc3f7);
-}
-
-/* ICON */
-.process_icon {
-    width: 55px;
-    height: 55px;
-    border-radius: 14px;
-    background: #eaf4ff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 22px;
-    color: #207cc6;
-    margin-bottom: 15px;
-}
-
-/* TEXT */
-.process_card h3 {
-    font-size: 18px;
-    color: #0c3b5c;
-    margin-bottom: 10px;
-}
-
-.process_card p {
-    font-size: 14px;
-    color: #555;
-    line-height: 1.7;
-}
-
-/* HOVER EFFECT */
-.process_card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
-}
-
-/* ================= MOBILE ================= */
-
-@media (max-width: 992px) {
-    .process_grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 600px) {
-    .process_grid {
-        grid-template-columns: 1fr;
-    }
-
-    .process_header h2 {
-        font-size: 28px;
-    }
-}
-
 
 .our-prof-process-title {
-    font-size: 36px !important;
+    font-size: clamp(28px, 4vw, 42px) !important;
     font-weight: 700 !important;
+    line-height: 1.3;
     background: linear-gradient(90deg, #0077b6, #00b4d8);
     -webkit-text-fill-color: transparent;
-    -webkit-background-clip: text
-}
-
-.our-prof-process-desc {
-    color: rgb(102, 102, 102) !important;
-    font-size: 20px !important;
-    font-weight: 700 !important
+    -webkit-background-clip: text;
+    background-clip: text;
 }
 
 .our-prof-process-title::after {
@@ -129,4 +38,173 @@
     display: block;
     margin: 12px auto 0;
     border-radius: 10px;
+}
+
+.our-prof-process-desc {
+    color: #666 !important;
+    font-size: 18px !important;
+    font-weight: 500 !important;
+    line-height: 1.8;
+    max-width: 750px;
+    margin: 18px auto 0;
+}
+
+/* ================= GRID ================= */
+
+.process_grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* ================= CARD ================= */
+
+.process_card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #e8eef3;
+    min-width: 0;
+}
+
+/* TOP COLOR BAR */
+
+.process_card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #207cc6, #00b4d8);
+}
+
+/* ICON */
+
+.process_icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 15px;
+    background: #eaf7ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #0077b6;
+    margin-bottom: 20px;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* CARD TEXT */
+
+.process_card h3 {
+    font-size: 19px;
+    color: #0c3b5c;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.process_card p {
+    font-size: 15px;
+    color: #687687;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* HOVER EFFECT */
+
+.process_card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.10);
+}
+
+.process_card:hover .process_icon {
+    background: #0077b6;
+    color: #ffffff;
+}
+
+/* ================= TABLET ================= */
+
+@media (max-width: 992px) {
+
+    .process_grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .process_section {
+        padding: 75px 20px;
+    }
+
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 600px) {
+
+    .process_section {
+        padding: 55px 16px;
+    }
+
+    .process_header {
+        margin-bottom: 35px;
+    }
+
+    .our-prof-process-title {
+        font-size: 28px !important;
+    }
+
+    .our-prof-process-desc {
+        font-size: 15px !important;
+        line-height: 1.7;
+    }
+
+    .process_grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .process_card {
+        padding: 25px;
+        border-radius: 15px;
+    }
+
+    .process_card h3 {
+        font-size: 18px;
+    }
+
+    .process_card p {
+        font-size: 14px;
+    }
+
+    .process_icon {
+        width: 52px;
+        height: 52px;
+        font-size: 22px;
+        margin-bottom: 15px;
+    }
+
+}
+
+/* ================= REDUCED MOTION ================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .process_card,
+    .process_icon {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .process_card:hover {
+        transform: none;
+    }
+
 }

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import "@/styles/PoolServicesSection.css";
+import "../styles/PoolServicesSection.css";
 
 const services = [
   {

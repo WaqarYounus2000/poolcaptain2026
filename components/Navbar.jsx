@@ -11,7 +11,7 @@ import {
   FaPhoneAlt,
 } from "react-icons/fa";
 
-import "@/styles/Navbar.css";
+import "../styles/Navbar.css";
 
 const navigationLinks = [
   { name: "Home", href: "/" },

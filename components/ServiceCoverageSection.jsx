@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import "@/styles/serviceCoverage.css";
+import "../styles/serviceCoverage.css";
 import { motion, useReducedMotion } from "framer-motion";
 
 import {
