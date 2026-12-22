@@ -1,3 +1,4 @@
+
 import "bootstrap/dist/css/bootstrap.min.css";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import "./globals.css";
@@ -39,7 +40,6 @@ export const metadata = {
     "Pool Captain provides professional swimming pool construction, maintenance, cleaning, repair, waterproofing and equipment supply services in Karachi, Pakistan. Over 30 years of industry experience.",
 
   keywords: [
-    // Main Karachi SEO keywords
     "swimming pool construction Karachi",
     "swimming pool contractors Karachi",
     "swimming pool builders Karachi",
@@ -47,7 +47,6 @@ export const metadata = {
     "swimming pool company Karachi",
     "pool construction company Karachi",
 
-    // Maintenance and repair
     "swimming pool cleaning Karachi",
     "swimming pool repair Karachi",
     "pool vacuuming services Karachi",
@@ -56,7 +55,6 @@ export const metadata = {
     "pool waterproofing Karachi",
     "pool leakage repair Karachi",
 
-    // Pool equipment
     "swimming pool equipment Karachi",
     "swimming pool pumps Karachi",
     "swimming pool filters Karachi",
@@ -65,7 +63,6 @@ export const metadata = {
     "pool cleaning accessories Karachi",
     "swimming pool heat pumps Karachi",
 
-    // Additional services
     "jacuzzi construction Karachi",
     "sauna construction Karachi",
     "steam room construction Karachi",
@@ -74,7 +71,6 @@ export const metadata = {
     "swimming pool filtration systems Karachi",
     "pool plumbing Karachi",
 
-    // Target locations
     "swimming pool services DHA Karachi",
     "swimming pool construction Clifton",
     "swimming pool maintenance DHA",
@@ -115,7 +111,6 @@ export const metadata = {
     type: "website",
     locale: "en_PK",
     url: SITE_URL,
-
     siteName: BUSINESS_NAME,
 
     title:
@@ -123,7 +118,6 @@ export const metadata = {
 
     description:
       "Professional swimming pool construction, maintenance, repair, cleaning and equipment supply in Karachi. Serving residential and commercial swimming pool projects.",
-
   },
 
   twitter: {
@@ -151,7 +145,6 @@ export const metadata = {
 
 // ==========================================
 // LOCAL BUSINESS STRUCTURED DATA
-// GOOGLE SEARCH / GOOGLE BUSINESS IDENTITY
 // ==========================================
 
 const localBusinessSchema = {
@@ -212,47 +205,65 @@ const localBusinessSchema = {
     "Pool Plumbing and Piping",
   ],
 
+  // ==========================================
+  // BUSINESS OFFER CATALOGUE
+  // ==========================================
+
   hasOfferCatalog: {
     "@type": "OfferCatalog",
 
     name: "Swimming Pool Services and Equipment",
 
     itemListElement: [
+      // --------------------------------------
+      // SWIMMING POOL SERVICES
+      // --------------------------------------
+
       {
         "@type": "OfferCatalog",
+
         name: "Swimming Pool Construction and Maintenance",
 
         itemListElement: [
           {
             "@type": "Offer",
+
             itemOffered: {
               "@type": "Service",
               name: "Swimming Pool Construction in Karachi",
             },
           },
+
           {
             "@type": "Offer",
+
             itemOffered: {
               "@type": "Service",
               name: "Swimming Pool Maintenance and Cleaning",
             },
           },
+
           {
             "@type": "Offer",
+
             itemOffered: {
               "@type": "Service",
               name: "Swimming Pool Repair and Waterproofing",
             },
           },
+
           {
             "@type": "Offer",
+
             itemOffered: {
               "@type": "Service",
               name: "Swimming Pool Filtration and Plumbing",
             },
           },
+
           {
             "@type": "Offer",
+
             itemOffered: {
               "@type": "Service",
               name: "Swimming Pool Water Treatment",
@@ -261,63 +272,85 @@ const localBusinessSchema = {
         ],
       },
 
+      // --------------------------------------
+      // SWIMMING POOL EQUIPMENT
+      // --------------------------------------
+
       {
         "@type": "OfferCatalog",
+
         name: "Swimming Pool Equipment Supply",
 
         itemListElement: [
           {
             "@type": "Offer",
+
             itemOffered: {
-              "@type": "Product",
+              "@type": "Thing",
               name: "Swimming Pool Pumps and Motors",
             },
           },
+
           {
             "@type": "Offer",
+
             itemOffered: {
-              "@type": "Product",
+              "@type": "Thing",
               name: "Swimming Pool Sand Filters",
             },
           },
+
           {
             "@type": "Offer",
+
             itemOffered: {
-              "@type": "Product",
+              "@type": "Thing",
               name: "Swimming Pool Heating Systems",
             },
           },
+
           {
             "@type": "Offer",
+
             itemOffered: {
-              "@type": "Product",
+              "@type": "Thing",
               name: "Swimming Pool Cleaning Accessories",
             },
           },
         ],
       },
 
+      // --------------------------------------
+      // SPECIALIZED POOL CONSTRUCTION
+      // --------------------------------------
+
       {
         "@type": "OfferCatalog",
+
         name: "Specialized Pool and Wellness Construction",
 
         itemListElement: [
           {
             "@type": "Offer",
+
             itemOffered: {
               "@type": "Service",
               name: "Jacuzzi and Spa Construction",
             },
           },
+
           {
             "@type": "Offer",
+
             itemOffered: {
               "@type": "Service",
               name: "Sauna and Steam Room Construction",
             },
           },
+
           {
             "@type": "Offer",
+
             itemOffered: {
               "@type": "Service",
               name: "Hot and Cold Plunge Pools",
@@ -328,11 +361,19 @@ const localBusinessSchema = {
     ],
   },
 
+  // ==========================================
+  // CONTACT INFORMATION
+  // ==========================================
+
   contactPoint: {
     "@type": "ContactPoint",
+
     telephone: BUSINESS_PHONE,
+
     contactType: "customer service",
+
     areaServed: "PK",
+
     availableLanguage: ["English", "Urdu"],
   },
 };
@@ -350,7 +391,8 @@ export default function RootLayout({ children }) {
         <ScrollToTop />
 
         <main>{children}</main>
-         <WhatsAppButton />
+
+        <WhatsAppButton />
 
         <Footer />
 
