@@ -90,150 +90,182 @@ export default function Dashboard() {
 
   // ================= UPLOAD =================
 
-  const uploadFiles = async () => {
-    if (!files.length) {
-      setUploadStatus("Please select at least one file.");
-      return;
+  // ================= UPLOAD =================
+
+const uploadFiles = async () => {
+  if (!files.length) {
+    setUploadStatus("Please select at least one file.");
+    return;
+  }
+
+  if (uploading) return;
+
+  setUploading(true);
+  setUploadProgress(0);
+  setUploadResults([]);
+  setUploadStatus("Preparing upload...");
+
+  const results = [];
+  let successful = 0;
+
+  try {
+    const initialItems = await fetchItems(false);
+
+    if (!initialItems) {
+      throw new Error(
+        "Could not check the gallery before uploading. Please try again."
+      );
     }
 
-    if (uploading) return;
+    const initialKeys = new Set(
+      initialItems.map((item) => item.key).filter(Boolean)
+    );
 
-    setUploading(true);
-    setUploadProgress(0);
-    setUploadResults([]);
-    setUploadStatus("Preparing upload...");
+    for (let index = 0; index < files.length; index++) {
+      const currentFile = files[index];
 
-    const results = [];
-    let successful = 0;
-
-    try {
-      const initialItems = await fetchItems(false);
-
-      if (!initialItems) {
-        throw new Error(
-          "Could not check the gallery before uploading. Please try again."
-        );
-      }
-
-      const initialKeys = new Set(
-        initialItems.map((item) => item.key).filter(Boolean)
+      setUploadStatus(
+        `Uploading ${index + 1} of ${files.length}: ${currentFile.name}`
       );
 
-      for (let index = 0; index < files.length; index++) {
-        const currentFile = files[index];
+      try {
+        // -----------------------------------------
+        // STEP 1: REQUEST PRESIGNED S3 URL
+        // -----------------------------------------
 
-        setUploadStatus(
-          `Uploading ${index + 1} of ${files.length}: ${currentFile.name}`
-        );
+        const urlResponse = await fetch("/api/upload-url", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            fileName: currentFile.name,
+            fileType: currentFile.type,
+          }),
+        });
 
-        try {
-          const formData = new FormData();
-          formData.append("file", currentFile);
+        const urlData = await urlResponse.json().catch(() => ({}));
 
-          const response = await fetch("/api/upload", {
-            method: "POST",
-            body: formData,
-          });
+        if (!urlResponse.ok || !urlData.success) {
+          throw new Error(
+            urlData.message || "Unable to prepare upload."
+          );
+        }
 
-          const responseData = await response.json().catch(() => ({}));
+        // -----------------------------------------
+        // STEP 2: UPLOAD DIRECTLY TO AWS S3
+        // -----------------------------------------
 
-          if (!response.ok || responseData.error || responseData.success === false) {
-            throw new Error(
-              responseData.error ||
-              responseData.message ||
-              `Upload failed. Server returned ${response.status}.`
+        const s3Response = await fetch(urlData.uploadUrl, {
+          method: "PUT",
+          headers: {
+            "Content-Type": currentFile.type,
+          },
+          body: currentFile,
+        });
+
+        if (!s3Response.ok) {
+          throw new Error(
+            `S3 upload failed. Status: ${s3Response.status}`
+          );
+        }
+
+        const uploadedKey = urlData.key;
+
+        // -----------------------------------------
+        // STEP 3: VERIFY FILE IN GALLERY
+        // -----------------------------------------
+
+        let verifiedItem = null;
+
+        for (let attempt = 0; attempt < 3; attempt++) {
+          await sleep(800);
+
+          const updatedItems = await fetchItems(false);
+
+          if (!updatedItems) continue;
+
+          if (uploadedKey) {
+            verifiedItem = updatedItems.find(
+              (item) => item.key === uploadedKey
             );
-          }
-
-          const uploadedKey = getUploadedKey(responseData);
-
-          // Verify that the uploaded file appears in the S3 gallery.
-          let verifiedItem = null;
-
-          for (let attempt = 0; attempt < 3; attempt++) {
-            await sleep(800);
-
-            const updatedItems = await fetchItems(false);
-
-            if (!updatedItems) continue;
-
-            if (uploadedKey) {
-              verifiedItem = updatedItems.find(
-                (item) => item.key === uploadedKey
-              );
-            }
-
-            if (!verifiedItem) {
-              verifiedItem = updatedItems.find(
-                (item) =>
-                  item.key &&
-                  !initialKeys.has(item.key) &&
-                  !results.some((result) => result.key === item.key)
-              );
-            }
-
-            if (verifiedItem) break;
           }
 
           if (!verifiedItem) {
-            throw new Error(
-              "Upload request completed, but the file could not be verified in the gallery."
+            verifiedItem = updatedItems.find(
+              (item) =>
+                item.key &&
+                !initialKeys.has(item.key) &&
+                !results.some((result) => result.key === item.key)
             );
           }
 
-          successful++;
-
-          results.push({
-            name: currentFile.name,
-            key: verifiedItem.key,
-            status: "success",
-            message: "Uploaded and verified",
-          });
-        } catch (error) {
-          console.error(`UPLOAD ERROR (${currentFile.name}):`, error);
-
-          results.push({
-            name: currentFile.name,
-            status: "error",
-            message: error.message || "Upload failed",
-          });
+          if (verifiedItem) break;
         }
 
-        setUploadResults([...results]);
-
-        setUploadProgress(
-          Math.round(((index + 1) / files.length) * 100)
-        );
-      }
-
-      await fetchItems(false);
-
-      if (successful === files.length) {
-        setUploadStatus(
-          `All ${successful} file(s) uploaded and verified successfully.`
-        );
-      } else if (successful > 0) {
-        setUploadStatus(
-          `${successful} of ${files.length} files uploaded and verified. Some uploads failed.`
-        );
-      } else {
-        setUploadStatus("No files were successfully verified.");
-      }
-
-      if (successful > 0) {
-        setFiles([]);
-
-        if (fileInputRef.current) {
-          fileInputRef.current.value = "";
+        if (!verifiedItem) {
+          throw new Error(
+            "Upload completed, but the file could not be verified in the gallery."
+          );
         }
+
+        successful++;
+
+        results.push({
+          name: currentFile.name,
+          key: verifiedItem.key,
+          status: "success",
+          message: "Uploaded and verified",
+        });
+
+      } catch (error) {
+        console.error(`UPLOAD ERROR (${currentFile.name}):`, error);
+
+        results.push({
+          name: currentFile.name,
+          status: "error",
+          message: error.message || "Upload failed",
+        });
       }
-    } catch (error) {
-      console.error("UPLOAD PROCESS ERROR:", error);
-      setUploadStatus(error.message || "Something went wrong during upload.");
-    } finally {
-      setUploading(false);
+
+      setUploadResults([...results]);
+
+      setUploadProgress(
+        Math.round(((index + 1) / files.length) * 100)
+      );
     }
-  };
+
+    await fetchItems(false);
+
+    if (successful === files.length) {
+      setUploadStatus(
+        `All ${successful} file(s) uploaded and verified successfully.`
+      );
+    } else if (successful > 0) {
+      setUploadStatus(
+        `${successful} of ${files.length} files uploaded and verified. Some uploads failed.`
+      );
+    } else {
+      setUploadStatus("No files were successfully verified.");
+    }
+
+    if (successful > 0) {
+      setFiles([]);
+
+      if (fileInputRef.current) {
+        fileInputRef.current.value = "";
+      }
+    }
+
+  } catch (error) {
+    console.error("UPLOAD PROCESS ERROR:", error);
+    setUploadStatus(
+      error.message || "Something went wrong during upload."
+    );
+  } finally {
+    setUploading(false);
+  }
+};
 
   // ================= DELETE SINGLE ITEM =================
 
