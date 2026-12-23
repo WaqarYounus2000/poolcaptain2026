@@ -981,3 +981,284 @@
   }
 
 }
+
+
+
+/* =========================================
+   PREMIUM GALLERY FILTER TOOLBAR
+========================================= */
+
+.filterToolbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  padding: 18px 20px;
+  margin-bottom: 30px;
+
+  background: #ffffff;
+  border: 1px solid rgba(0, 35, 65, 0.08);
+  border-radius: 14px;
+
+  box-shadow:
+    0 5px 25px rgba(0, 30, 60, 0.045),
+    0 1px 3px rgba(0, 30, 60, 0.025);
+}
+
+/* =========================================
+   MEDIA TYPE TABS
+========================================= */
+
+.filterTabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.filterTab {
+  position: relative;
+
+  padding: 11px 20px;
+
+  border: 1px solid transparent;
+  border-radius: 8px;
+
+  background: transparent;
+
+  color: #536477;
+
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+
+  cursor: pointer;
+
+  transition:
+    color 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.filterTab:hover {
+  color: #007fa5;
+  background: #f0fbfe;
+  border-color: rgba(0, 180, 216, 0.15);
+}
+
+.filterTab:active {
+  transform: scale(0.97);
+}
+
+.activeFilterTab {
+  color: #ffffff !important;
+  background: linear-gradient(
+    135deg,
+    #007fa5,
+    #00b4d8
+  ) !important;
+
+  border-color: #00b4d8 !important;
+
+  box-shadow: 0 4px 12px rgba(0, 180, 216, 0.22);
+}
+
+/* =========================================
+   FILTER ACTIONS
+========================================= */
+
+.filterActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex: 1;
+}
+
+.sortWrapper {
+  position: relative;
+}
+
+.sortSelect {
+  width: 165px;
+  height: 44px;
+
+  padding: 0 32px 0 14px;
+
+  border: 1px solid #e2e8ee;
+  border-radius: 8px;
+
+  background-color: #ffffff;
+
+  color: #26394d;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+  outline: none;
+
+  transition: all 0.25s ease;
+}
+
+.sortSelect:hover {
+  border-color: #00b4d8;
+}
+
+.sortSelect:focus {
+  border-color: #00b4d8;
+  box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.10);
+}
+
+/* =========================================
+   SEARCH INPUT
+========================================= */
+
+.searchWrapper {
+  width: 230px;
+  max-width: 100%;
+}
+
+.gallerySearch {
+  width: 100%;
+  height: 44px;
+
+  padding: 0 16px;
+
+  border: 1px solid #e2e8ee;
+  border-radius: 8px;
+
+  background: #ffffff;
+
+  color: #26394d;
+
+  font-family: inherit;
+  font-size: 13px;
+
+  outline: none;
+
+  transition: all 0.25s ease;
+}
+
+.gallerySearch::placeholder {
+  color: #9aa8b5;
+}
+
+.gallerySearch:hover {
+  border-color: #a9dce7;
+}
+
+.gallerySearch:focus {
+  border-color: #00b4d8;
+
+  box-shadow:
+    0 0 0 3px rgba(0, 180, 216, 0.10);
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 991px) {
+
+  .filterToolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .filterTabs {
+    width: 100%;
+  }
+
+  .filterActions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .sortSelect {
+    width: 180px;
+  }
+
+  .searchWrapper {
+    flex: 1;
+    width: auto;
+  }
+
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .filterToolbar {
+    padding: 15px;
+    gap: 15px;
+
+    border-radius: 11px;
+    margin-bottom: 22px;
+  }
+
+  .filterTabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+
+  .filterTab {
+    padding: 11px 5px;
+
+    font-size: 11px;
+    text-align: center;
+
+    white-space: nowrap;
+  }
+
+  .filterActions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .sortWrapper {
+    width: 100%;
+  }
+
+  .sortSelect {
+    width: 100%;
+    height: 45px;
+  }
+
+  .searchWrapper {
+    width: 100%;
+  }
+
+  .gallerySearch {
+    height: 45px;
+  }
+
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+
+  .filterToolbar {
+    padding: 11px;
+  }
+
+  .filterTab {
+    padding: 10px 3px;
+    font-size: 10px;
+  }
+
+}

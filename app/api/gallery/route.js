@@ -9,17 +9,23 @@ export async function GET() {
       })
     );
 
-    // console.log("S3 RAW KEYS:", data.Contents?.map(i => i.Key));
-
-    const images = (data.Contents || []).map((item) => ({
-      key: item.Key,
-      image: `https://${process.env.AWS_BUCKET_NAME}.s3.ap-southeast-2.amazonaws.com/${item.Key}`,
-    }));
+    const images = (data.Contents || [])
+      .filter((item) => item.Key)
+      .sort((a, b) => {
+        return new Date(b.LastModified) - new Date(a.LastModified);
+      })
+      .map((item) => ({
+        key: item.Key,
+        image: `https://${process.env.AWS_BUCKET_NAME}.s3.ap-southeast-2.amazonaws.com/${item.Key}`,
+        uploadedAt: item.LastModified,
+        size: item.Size,
+      }));
 
     return Response.json({
       data: images,
       count: images.length,
     });
+
   } catch (err) {
     console.error("S3 ERROR:", err);
 

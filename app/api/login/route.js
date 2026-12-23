@@ -9,50 +9,101 @@ export async function POST(req) {
   try {
     const { email, password } = await req.json();
 
-    if (!email || !password) {
+    // =====================================
+    // VALIDATION
+    // =====================================
+
+    if (!email?.trim() || !password) {
       return NextResponse.json(
-        { message: "Email and password required", success: false },
+        {
+          success: false,
+          message: "Please enter your email and password.",
+        },
         { status: 400 }
       );
     }
+
+    if (!process.env.JWT_SECRET) {
+      console.error("JWT_SECRET is missing.");
+
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Authentication configuration error.",
+        },
+        { status: 500 }
+      );
+    }
+
+    // =====================================
+    // DATABASE CONNECTION
+    // =====================================
 
     await connectDB();
 
-    const user = await User.findOne({ email });
+    const user = await User.findOne({
+      email: email.trim(),
+    });
+
+    // =====================================
+    // USER VALIDATION
+    // =====================================
 
     if (!user) {
       return NextResponse.json(
-        { message: "Invalid email or password", success: false },
-        { status: 400 }
+        {
+          success: false,
+          message: "Invalid email address or password.",
+        },
+        { status: 401 }
       );
     }
 
-    const isMatch = await bcrypt.compare(password, user.password);
+    // =====================================
+    // PASSWORD VALIDATION
+    // =====================================
+
+    const isMatch = await bcrypt.compare(
+      password,
+      user.password
+    );
 
     if (!isMatch) {
       return NextResponse.json(
-        { message: "Invalid email or password", success: false },
-        { status: 400 }
+        {
+          success: false,
+          message: "Invalid email address or password.",
+        },
+        { status: 401 }
       );
     }
 
-    // ⏱️ TOKEN (5 MINUTES ONLY)
+    // =====================================
+    // JWT TOKEN - 5 MINUTES
+    // =====================================
+
     const token = jwt.sign(
       {
-        id: user._id,
+        id: user._id.toString(),
         email: user.email,
         role: user.role,
       },
       process.env.JWT_SECRET,
-      { expiresIn: "5m" } // ✅ 5 minutes
+      {
+        expiresIn: "5m",
+      }
     );
+
+    // =====================================
+    // SUCCESS RESPONSE
+    // =====================================
 
     const response = NextResponse.json(
       {
-        message: `Welcome ${user.email}`,
         success: true,
+        message: `Welcome ${user.email}`,
         user: {
-          id: user._id,
+          id: user._id.toString(),
           email: user.email,
           role: user.role,
         },
@@ -60,25 +111,27 @@ export async function POST(req) {
       { status: 200 }
     );
 
-    // 🍪 COOKIE (5 MINUTES)
+    // =====================================
+    // HTTP-ONLY COOKIE - 5 MINUTES
+    // =====================================
+
     response.cookies.set("token", token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
       path: "/",
-      maxAge: 60 * 5, // ✅ 5 minutes (in seconds)
+      maxAge: 60 * 5,
     });
 
     return response;
 
   } catch (error) {
-    console.log("LOGIN ERROR:", error);
+    console.error("LOGIN ERROR:", error);
 
     return NextResponse.json(
       {
-        message: "Server error",
         success: false,
-        error: error.message,
+        message: "Unable to process login. Please try again.",
       },
       { status: 500 }
     );

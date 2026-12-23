@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState, useRef, useCallback } from "react";
@@ -29,15 +28,75 @@ export default function GalleryClient() {
   const [isPlaying, setIsPlaying] = useState(true);
   const [muted, setMuted] = useState(true);
 
+  // =========================================
+  // GALLERY FILTER STATES
+  // =========================================
+
+  const [activeFilter, setActiveFilter] = useState("all");
+  const [searchTerm, setSearchTerm] = useState("");
+  const [sortOrder, setSortOrder] = useState("latest");
+
   const videoRef = useRef(null);
 
-  const currentItem =
-    selectedIndex !== null ? media[selectedIndex] : null;
-
-  const currentUrl = currentItem?.image || "";
+  // =========================================
+  // CHECK VIDEO
+  // =========================================
 
   const isVideo = (url = "") =>
     /\.(mp4|webm|ogg)(\?.*)?$/i.test(url);
+
+  // =========================================
+  // FILTER AND SORT MEDIA
+  // =========================================
+
+  const filteredMedia = media
+    .filter((item) => {
+      const video = isVideo(item.image);
+
+      const matchesFilter =
+        activeFilter === "all" ||
+        (activeFilter === "images" && !video) ||
+        (activeFilter === "videos" && video);
+
+      const fileName = item.key || item.image || "";
+
+      const matchesSearch = fileName
+        .toLowerCase()
+        .includes(searchTerm.toLowerCase().trim());
+
+      return matchesFilter && matchesSearch;
+    })
+    .sort((a, b) => {
+      const dateA = new Date(a.uploadedAt || 0).getTime();
+      const dateB = new Date(b.uploadedAt || 0).getTime();
+
+      const nameA = (a.key || a.image || "").toLowerCase();
+      const nameB = (b.key || b.image || "").toLowerCase();
+
+      switch (sortOrder) {
+        case "oldest":
+          return dateA - dateB;
+
+        case "name-asc":
+          return nameA.localeCompare(nameB);
+
+        case "name-desc":
+          return nameB.localeCompare(nameA);
+
+        case "latest":
+        default:
+          return dateB - dateA;
+      }
+    });
+
+  // =========================================
+  // CURRENT LIGHTBOX ITEM
+  // =========================================
+
+  const currentItem =
+    selectedIndex !== null ? filteredMedia[selectedIndex] : null;
+
+  const currentUrl = currentItem?.image || "";
 
   // =========================================
   // FETCH DYNAMIC GALLERY MEDIA
@@ -95,25 +154,29 @@ export default function GalleryClient() {
 
   const next = useCallback(() => {
     setSelectedIndex((previous) => {
-      if (previous === null || media.length === 0) return previous;
+      if (previous === null || filteredMedia.length === 0) {
+        return previous;
+      }
 
-      return (previous + 1) % media.length;
+      return (previous + 1) % filteredMedia.length;
     });
 
     setIsPlaying(true);
     setMuted(true);
-  }, [media.length]);
+  }, [filteredMedia.length]);
 
   const prev = useCallback(() => {
     setSelectedIndex((previous) => {
-      if (previous === null || media.length === 0) return previous;
+      if (previous === null || filteredMedia.length === 0) {
+        return previous;
+      }
 
-      return (previous - 1 + media.length) % media.length;
+      return (previous - 1 + filteredMedia.length) % filteredMedia.length;
     });
 
     setIsPlaying(true);
     setMuted(true);
-  }, [media.length]);
+  }, [filteredMedia.length]);
 
   // =========================================
   // KEYBOARD CONTROLS
@@ -256,11 +319,113 @@ export default function GalleryClient() {
           {!loading && media.length > 0 && (
             <div className={styles.mediaCount}>
               <FaImages />
-              <span>{media.length} Media Items</span>
+              <span>
+                {filteredMedia.length} / {media.length} Media Items
+              </span>
             </div>
           )}
 
         </div>
+
+        {/* =====================================
+            PREMIUM GALLERY FILTER TOOLBAR
+        ===================================== */}
+
+        {!loading && media.length > 0 && (
+
+          <div className={styles.filterToolbar}>
+
+            {/* MEDIA TYPE FILTERS */}
+
+            <div className={styles.filterTabs}>
+
+              {[
+                { label: "All Media", value: "all" },
+                { label: "Images", value: "images" },
+                { label: "Videos", value: "videos" },
+              ].map((filter) => (
+
+                <button
+                  key={filter.value}
+                  type="button"
+                  onClick={() => {
+                    setActiveFilter(filter.value);
+                    setSelectedIndex(null);
+                  }}
+                  className={`${styles.filterTab} ${
+                    activeFilter === filter.value
+                      ? styles.activeFilterTab
+                      : ""
+                  }`}
+                >
+                  {filter.label}
+                </button>
+
+              ))}
+
+            </div>
+
+            {/* SORT AND SEARCH */}
+
+            <div className={styles.filterActions}>
+
+              {/* SORT DROPDOWN */}
+
+              <div className={styles.sortWrapper}>
+
+                <select
+                  value={sortOrder}
+                  onChange={(event) => {
+                    setSortOrder(event.target.value);
+                    setSelectedIndex(null);
+                  }}
+                  aria-label="Sort gallery"
+                  className={styles.sortSelect}
+                >
+
+                  <option value="latest">
+                    Latest First
+                  </option>
+
+                  <option value="oldest">
+                    Oldest First
+                  </option>
+
+                  <option value="name-asc">
+                    Filename A-Z
+                  </option>
+
+                  <option value="name-desc">
+                    Filename Z-A
+                  </option>
+
+                </select>
+
+              </div>
+
+              {/* SEARCH */}
+
+              <div className={styles.searchWrapper}>
+
+                <input
+                  type="search"
+                  placeholder="Search gallery..."
+                  value={searchTerm}
+                  onChange={(event) => {
+                    setSearchTerm(event.target.value);
+                    setSelectedIndex(null);
+                  }}
+                  aria-label="Search gallery by filename"
+                  className={styles.gallerySearch}
+                />
+
+              </div>
+
+            </div>
+
+          </div>
+
+        )}
 
         {/* =====================================
             LOADING STATE
@@ -283,89 +448,111 @@ export default function GalleryClient() {
               GALLERY GRID
           ===================================== */
 
-          <div className={styles.galleryGrid}>
+          filteredMedia.length > 0 ? (
 
-            {media.map((item, index) => {
-              const url = item.image;
-              const video = isVideo(url);
+            <div className={styles.galleryGrid}>
 
-              return (
-                <button
-                  type="button"
-                  key={item._id || `${url}-${index}`}
-                  className={styles.galleryCard}
-                  onClick={() => {
-                    setSelectedIndex(index);
-                    setIsPlaying(true);
-                    setMuted(true);
-                  }}
-                  aria-label={`View gallery item ${index + 1}`}
-                >
+              {filteredMedia.map((item, index) => {
+                const url = item.image;
+                const video = isVideo(url);
 
-                  <div className={styles.imageWrapper}>
+                return (
+                  <button
+                    type="button"
+                    key={item._id || `${url}-${index}`}
+                    className={styles.galleryCard}
+                    onClick={() => {
+                      setSelectedIndex(index);
+                      setIsPlaying(true);
+                      setMuted(true);
+                    }}
+                    aria-label={`View gallery item ${index + 1}`}
+                  >
 
-                    {video ? (
+                    <div className={styles.imageWrapper}>
 
-                      <video
-                        src={url}
-                        className={styles.galleryImg}
-                        muted
-                        autoPlay
-                        loop
-                        playsInline
-                        preload="metadata"
-                      />
+                      {video ? (
 
-                    ) : (
+                        <video
+                          src={url}
+                          className={styles.galleryImg}
+                          muted
+                          autoPlay
+                          loop
+                          playsInline
+                          preload="metadata"
+                        />
 
-                      <Image
-                        src={url}
-                        alt={`Pool Captain swimming pool project and installation ${index + 1}`}
-                        fill
-                        sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw"
-                        className={styles.galleryImg}
-                        loading="lazy"
-                        unoptimized
-                      />
+                      ) : (
 
-                    )}
+                        <Image
+                          src={url}
+                          alt={`Pool Captain swimming pool project and installation ${index + 1}`}
+                          fill
+                          sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw"
+                          className={styles.galleryImg}
+                          loading="lazy"
+                          unoptimized
+                        />
 
-                    {/* WATERMARK */}
+                      )}
 
-                    <div className={styles.watermarkOverlay}>
-                      <Image
-                        src={LOGO_URL}
-                        alt="Pool Captain"
-                        fill
-                        unoptimized
-                        sizes="100px"
-                        className={styles.watermarkLogo}
-                      />
-                    </div>
+                      {/* WATERMARK */}
 
-                    {/* VIDEO INDICATOR */}
-
-                    {video && (
-                      <div className={styles.videoIndicator}>
-                        <FaPlay />
+                      <div className={styles.watermarkOverlay}>
+                        <Image
+                          src={LOGO_URL}
+                          alt="Pool Captain"
+                          fill
+                          unoptimized
+                          sizes="100px"
+                          className={styles.watermarkLogo}
+                        />
                       </div>
-                    )}
 
-                    {/* VIEW OVERLAY */}
+                      {/* VIDEO INDICATOR */}
 
-                    <div className={styles.cardOverlay}>
-                      <span>VIEW PROJECT</span>
+                      {video && (
+                        <div className={styles.videoIndicator}>
+                          <FaPlay />
+                        </div>
+                      )}
 
-                      <FaExpand />
+                      {/* VIEW OVERLAY */}
+
+                      <div className={styles.cardOverlay}>
+                        <span>VIEW PROJECT</span>
+
+                        <FaExpand />
+                      </div>
+
                     </div>
 
-                  </div>
+                  </button>
+                );
+              })}
 
-                </button>
-              );
-            })}
+            </div>
 
-          </div>
+          ) : (
+
+            /* =====================================
+                FILTER EMPTY STATE
+            ===================================== */
+
+            <div className={styles.emptyState}>
+
+              <FaImages />
+
+              <h3>No Matching Media Found</h3>
+
+              <p>
+                Try another search term or select a different filter.
+              </p>
+
+            </div>
+
+          )
 
         ) : (
 
@@ -467,7 +654,7 @@ export default function GalleryClient() {
 
             {/* LEFT NAVIGATION */}
 
-            {media.length > 1 && (
+            {filteredMedia.length > 1 && (
               <button
                 type="button"
                 className={`${styles.lightboxNav} ${styles.lightboxPrev}`}
@@ -480,7 +667,7 @@ export default function GalleryClient() {
 
             {/* RIGHT NAVIGATION */}
 
-            {media.length > 1 && (
+            {filteredMedia.length > 1 && (
               <button
                 type="button"
                 className={`${styles.lightboxNav} ${styles.lightboxNext}`}
@@ -530,7 +717,7 @@ export default function GalleryClient() {
             {/* IMAGE COUNTER */}
 
             <div className={styles.imageCounter}>
-              {selectedIndex + 1} / {media.length}
+              {selectedIndex + 1} / {filteredMedia.length}
             </div>
 
           </div>
