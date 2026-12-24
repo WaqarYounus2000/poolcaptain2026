@@ -1,3 +1,4 @@
+
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { PutObjectCommand } from "@aws-sdk/client-s3";
@@ -7,10 +8,7 @@ import { s3 } from "@/lib/aws";
 
 export async function POST(req) {
   try {
-    // -----------------------------------------
     // AUTHENTICATION
-    // -----------------------------------------
-
     const cookieStore = await cookies();
     const token = cookieStore.get("token")?.value;
 
@@ -37,11 +35,8 @@ export async function POST(req) {
       );
     }
 
-    // -----------------------------------------
-    // GET FILE INFORMATION
-    // -----------------------------------------
-
-    const { fileName, fileType } = await req.json();
+    // FILE INFORMATION
+    const { fileName, fileType, folder } = await req.json();
 
     if (!fileName || !fileType) {
       return NextResponse.json(
@@ -50,10 +45,7 @@ export async function POST(req) {
       );
     }
 
-    // -----------------------------------------
     // ALLOWED FILE TYPES
-    // -----------------------------------------
-
     const allowedTypes = [
       "image/jpeg",
       "image/png",
@@ -71,13 +63,33 @@ export async function POST(req) {
       );
     }
 
-    // -----------------------------------------
-    // GENERATE S3 UPLOAD URL
-    // -----------------------------------------
+    // ONLY ALLOW THE THUMBNAILS FOLDER
+    if (folder && folder !== "thumbnails") {
+      return NextResponse.json(
+        { success: false, message: "Invalid upload folder" },
+        { status: 400 }
+      );
+    }
 
-    const safeName = fileName.replace(/[^a-zA-Z0-9._-]/g, "-");
-    const key = `${Date.now()}-${safeName}`;
+    if (folder === "thumbnails" && fileType !== "image/webp") {
+      return NextResponse.json(
+        { success: false, message: "Only WebP thumbnails are allowed" },
+        { status: 400 }
+      );
+    }
 
+    // SAFE FILE NAME
+    const safeName = fileName
+      .replace(/\\/g, "-")
+      .replace(/\//g, "-")
+      .replace(/[^a-zA-Z0-9._-]/g, "-");
+
+    // GENERATE S3 KEY
+    const key = folder === "thumbnails"
+      ? `thumbnails/${safeName}`
+      : `${Date.now()}-${safeName}`;
+
+    // GENERATE PRESIGNED URL
     const command = new PutObjectCommand({
       Bucket: process.env.AWS_BUCKET_NAME,
       Key: key,
@@ -88,7 +100,11 @@ export async function POST(req) {
       expiresIn: 300,
     });
 
-    const fileUrl = `https://${process.env.AWS_BUCKET_NAME}.s3.${process.env.AWS_REGION}.amazonaws.com/${key}`;
+    const fileUrl =
+      `https://${process.env.AWS_BUCKET_NAME}.s3.${process.env.AWS_REGION}.amazonaws.com/${key
+        .split("/")
+        .map(encodeURIComponent)
+        .join("/")}`;
 
     return NextResponse.json({
       success: true,

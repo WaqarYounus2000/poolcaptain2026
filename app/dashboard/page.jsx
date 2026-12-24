@@ -88,184 +88,371 @@ export default function Dashboard() {
   const sleep = (ms) =>
     new Promise((resolve) => setTimeout(resolve, ms));
 
-  // ================= UPLOAD =================
 
-  // ================= UPLOAD =================
+  // ================= VIDEO THUMBNAIL GENERATION =================
 
-const uploadFiles = async () => {
-  if (!files.length) {
-    setUploadStatus("Please select at least one file.");
-    return;
-  }
+  const generateVideoThumbnail = (file) => {
+    return new Promise((resolve, reject) => {
+      const video = document.createElement("video");
+      const objectUrl = URL.createObjectURL(file);
 
-  if (uploading) return;
+      let finished = false;
 
-  setUploading(true);
-  setUploadProgress(0);
-  setUploadResults([]);
-  setUploadStatus("Preparing upload...");
+      const cleanup = () => {
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+        URL.revokeObjectURL(objectUrl);
+      };
 
-  const results = [];
-  let successful = 0;
+      const fail = (message) => {
+        if (finished) return;
+        finished = true;
+        cleanup();
+        reject(new Error(message));
+      };
 
-  try {
-    const initialItems = await fetchItems(false);
+      const timeout = setTimeout(() => {
+        fail("Thumbnail generation timed out.");
+      }, 30000);
 
-    if (!initialItems) {
+      video.preload = "auto";
+      video.muted = true;
+      video.playsInline = true;
+
+      video.onloadedmetadata = () => {
+        const targetTime = Math.min(
+          2,
+          Math.max(0, video.duration * 0.1)
+        );
+
+        if (!Number.isFinite(video.duration)) {
+          fail("Unable to read video duration.");
+          return;
+        }
+
+        video.currentTime = targetTime;
+      };
+
+      video.onseeked = () => {
+        if (finished) return;
+
+        try {
+          const canvas = document.createElement("canvas");
+
+          const maxWidth = 640;
+          const scale = Math.min(
+            1,
+            maxWidth / video.videoWidth
+          );
+
+          canvas.width = Math.round(video.videoWidth * scale);
+          canvas.height = Math.round(video.videoHeight * scale);
+
+          const context = canvas.getContext("2d");
+
+          if (!context) {
+            fail("Unable to create thumbnail.");
+            return;
+          }
+
+          context.drawImage(
+            video,
+            0,
+            0,
+            canvas.width,
+            canvas.height
+          );
+
+          canvas.toBlob(
+            (blob) => {
+              if (finished) return;
+
+              if (!blob) {
+                fail("Unable to generate WebP thumbnail.");
+                return;
+              }
+
+              finished = true;
+              clearTimeout(timeout);
+              cleanup();
+
+              resolve(blob);
+            },
+            "image/webp",
+            0.80
+          );
+
+        } catch (error) {
+          fail(error.message);
+        }
+      };
+
+      video.onerror = () => {
+        fail("Unable to read this video for thumbnail generation.");
+      };
+
+      video.src = objectUrl;
+      video.load();
+    });
+  };
+
+
+  // ================= THUMBNAIL S3 UPLOAD =================
+
+  const uploadThumbnail = async (blob, videoKey) => {
+    const thumbnailName = `${videoKey}.webp`;
+
+    const urlResponse = await fetch("/api/upload-url", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        fileName: thumbnailName,
+        fileType: "image/webp",
+        folder: "thumbnails",
+      }),
+    });
+
+    const urlData = await urlResponse.json();
+
+    if (!urlResponse.ok || !urlData.success) {
       throw new Error(
-        "Could not check the gallery before uploading. Please try again."
+        urlData.message || "Unable to prepare thumbnail upload."
       );
     }
 
-    const initialKeys = new Set(
-      initialItems.map((item) => item.key).filter(Boolean)
-    );
+    const s3Response = await fetch(urlData.uploadUrl, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "image/webp",
+      },
+      body: blob,
+    });
 
-    for (let index = 0; index < files.length; index++) {
-      const currentFile = files[index];
+    if (!s3Response.ok) {
+      throw new Error("Thumbnail S3 upload failed.");
+    }
 
-      setUploadStatus(
-        `Uploading ${index + 1} of ${files.length}: ${currentFile.name}`
+    return urlData.key;
+  };
+
+
+  // ================= UPLOAD =================
+
+  // ================= UPLOAD =================
+
+
+  // ================= UPLOAD =================
+
+  const uploadFiles = async () => {
+    if (!files.length) {
+      setUploadStatus("Please select at least one file.");
+      return;
+    }
+
+    if (uploading) return;
+
+    setUploading(true);
+    setUploadProgress(0);
+    setUploadResults([]);
+    setUploadStatus("Preparing upload...");
+
+    const results = [];
+    let successful = 0;
+
+    try {
+      const initialItems = await fetchItems(false);
+
+      if (!initialItems) {
+        throw new Error(
+          "Could not check the gallery before uploading. Please try again."
+        );
+      }
+
+      const initialKeys = new Set(
+        initialItems.map((item) => item.key).filter(Boolean)
       );
 
-      try {
-        // -----------------------------------------
-        // STEP 1: REQUEST PRESIGNED S3 URL
-        // -----------------------------------------
+      for (let index = 0; index < files.length; index++) {
+        const currentFile = files[index];
 
-        const urlResponse = await fetch("/api/upload-url", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            fileName: currentFile.name,
-            fileType: currentFile.type,
-          }),
-        });
+        setUploadStatus(
+          `Uploading ${index + 1} of ${files.length}: ${currentFile.name}`
+        );
 
-        const urlData = await urlResponse.json().catch(() => ({}));
+        try {
+          // STEP 1: REQUEST ORIGINAL FILE UPLOAD URL
 
-        if (!urlResponse.ok || !urlData.success) {
-          throw new Error(
-            urlData.message || "Unable to prepare upload."
-          );
-        }
+          const urlResponse = await fetch("/api/upload-url", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              fileName: currentFile.name,
+              fileType: currentFile.type,
+            }),
+          });
 
-        // -----------------------------------------
-        // STEP 2: UPLOAD DIRECTLY TO AWS S3
-        // -----------------------------------------
+          const urlData = await urlResponse.json();
 
-        const s3Response = await fetch(urlData.uploadUrl, {
-          method: "PUT",
-          headers: {
-            "Content-Type": currentFile.type,
-          },
-          body: currentFile,
-        });
+          if (!urlResponse.ok || !urlData.success) {
+            throw new Error(
+              urlData.message || "Unable to prepare upload."
+            );
+          }
 
-        if (!s3Response.ok) {
-          throw new Error(
-            `S3 upload failed. Status: ${s3Response.status}`
-          );
-        }
+          // STEP 2: UPLOAD ORIGINAL FILE TO S3
 
-        const uploadedKey = urlData.key;
+          const s3Response = await fetch(urlData.uploadUrl, {
+            method: "PUT",
+            headers: {
+              "Content-Type": currentFile.type,
+            },
+            body: currentFile,
+          });
 
-        // -----------------------------------------
-        // STEP 3: VERIFY FILE IN GALLERY
-        // -----------------------------------------
+          if (!s3Response.ok) {
+            throw new Error(
+              `S3 upload failed. Status: ${s3Response.status}`
+            );
+          }
 
-        let verifiedItem = null;
+          const uploadedKey = urlData.key;
 
-        for (let attempt = 0; attempt < 3; attempt++) {
-          await sleep(800);
+          // STEP 3: GENERATE AND UPLOAD VIDEO THUMBNAIL
 
-          const updatedItems = await fetchItems(false);
+          let thumbnailMessage = "Thumbnail not required.";
 
-          if (!updatedItems) continue;
+          if (currentFile.type.startsWith("video/")) {
+            try {
+              setUploadStatus(
+                `Generating thumbnail: ${currentFile.name}`
+              );
 
-          if (uploadedKey) {
+              const thumbnailBlob =
+                await generateVideoThumbnail(currentFile);
+
+              await uploadThumbnail(
+                thumbnailBlob,
+                uploadedKey
+              );
+
+              thumbnailMessage = "Thumbnail generated successfully.";
+
+            } catch (thumbnailError) {
+              console.error(
+                "THUMBNAIL ERROR:",
+                thumbnailError
+              );
+
+              thumbnailMessage =
+                "Video uploaded, but thumbnail generation failed.";
+            }
+          }
+
+          // STEP 4: VERIFY ORIGINAL FILE IN GALLERY
+
+          let verifiedItem = null;
+
+          for (let attempt = 0; attempt < 3; attempt++) {
+            await sleep(800);
+
+            const updatedItems = await fetchItems(false);
+
+            if (!updatedItems) continue;
+
             verifiedItem = updatedItems.find(
               (item) => item.key === uploadedKey
             );
+
+            if (!verifiedItem) {
+              verifiedItem = updatedItems.find(
+                (item) =>
+                  item.key &&
+                  !initialKeys.has(item.key) &&
+                  !results.some(
+                    (result) => result.key === item.key
+                  )
+              );
+            }
+
+            if (verifiedItem) break;
           }
 
           if (!verifiedItem) {
-            verifiedItem = updatedItems.find(
-              (item) =>
-                item.key &&
-                !initialKeys.has(item.key) &&
-                !results.some((result) => result.key === item.key)
+            throw new Error(
+              "Upload completed, but the file could not be verified in the gallery."
             );
           }
 
-          if (verifiedItem) break;
-        }
+          successful++;
 
-        if (!verifiedItem) {
-          throw new Error(
-            "Upload completed, but the file could not be verified in the gallery."
+          results.push({
+            name: currentFile.name,
+            key: verifiedItem.key,
+            status: "success",
+            message: `Uploaded and verified. ${thumbnailMessage}`,
+          });
+
+        } catch (error) {
+          console.error(
+            `UPLOAD ERROR (${currentFile.name}):`,
+            error
           );
+
+          results.push({
+            name: currentFile.name,
+            status: "error",
+            message: error.message || "Upload failed",
+          });
         }
 
-        successful++;
+        setUploadResults([...results]);
 
-        results.push({
-          name: currentFile.name,
-          key: verifiedItem.key,
-          status: "success",
-          message: "Uploaded and verified",
-        });
-
-      } catch (error) {
-        console.error(`UPLOAD ERROR (${currentFile.name}):`, error);
-
-        results.push({
-          name: currentFile.name,
-          status: "error",
-          message: error.message || "Upload failed",
-        });
+        setUploadProgress(
+          Math.round(((index + 1) / files.length) * 100)
+        );
       }
 
-      setUploadResults([...results]);
+      await fetchItems(false);
 
-      setUploadProgress(
-        Math.round(((index + 1) / files.length) * 100)
-      );
-    }
-
-    await fetchItems(false);
-
-    if (successful === files.length) {
-      setUploadStatus(
-        `All ${successful} file(s) uploaded and verified successfully.`
-      );
-    } else if (successful > 0) {
-      setUploadStatus(
-        `${successful} of ${files.length} files uploaded and verified. Some uploads failed.`
-      );
-    } else {
-      setUploadStatus("No files were successfully verified.");
-    }
-
-    if (successful > 0) {
-      setFiles([]);
-
-      if (fileInputRef.current) {
-        fileInputRef.current.value = "";
+      if (successful === files.length) {
+        setUploadStatus(
+          `All ${successful} file(s) uploaded and verified successfully.`
+        );
+      } else if (successful > 0) {
+        setUploadStatus(
+          `${successful} of ${files.length} files uploaded and verified. Some uploads failed.`
+        );
+      } else {
+        setUploadStatus(
+          "No files were successfully verified."
+        );
       }
-    }
 
-  } catch (error) {
-    console.error("UPLOAD PROCESS ERROR:", error);
-    setUploadStatus(
-      error.message || "Something went wrong during upload."
-    );
-  } finally {
-    setUploading(false);
-  }
-};
+      if (successful > 0) {
+        setFiles([]);
+
+        if (fileInputRef.current) {
+          fileInputRef.current.value = "";
+        }
+      }
+
+    } catch (error) {
+      console.error("UPLOAD PROCESS ERROR:", error);
+
+      setUploadStatus(
+        error.message || "Something went wrong during upload."
+      );
+
+    } finally {
+      setUploading(false);
+    }
+  };
+
 
   // ================= DELETE SINGLE ITEM =================
 
@@ -659,8 +846,9 @@ const uploadFiles = async () => {
                         <>
                           <video
                             src={item.image}
+                            poster={item.thumbnail || undefined}
                             muted
-                            preload="metadata"
+                            preload="none"
                             playsInline
                           />
                           <span className="media-play-icon">▶</span>
@@ -861,11 +1049,11 @@ const uploadFiles = async () => {
               {uploadStatus && !uploading && (
                 <div
                   className={`upload-status ${uploadResults.some((result) => result.status === "error")
-                      ? "status-warning"
-                      : uploadResults.length &&
-                        uploadResults.every((result) => result.status === "success")
-                        ? "status-success"
-                        : "status-info"
+                    ? "status-warning"
+                    : uploadResults.length &&
+                      uploadResults.every((result) => result.status === "success")
+                      ? "status-success"
+                      : "status-info"
                     }`}
                 >
                   {uploadStatus}
