@@ -1262,3 +1262,228 @@
   }
 
 }
+
+/* =====================================================
+   VIDEO LOADING AND BUFFERING INDICATOR
+===================================================== */
+
+.videoLoadingOverlay {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 18px;
+
+  background: rgba(0, 12, 23, 0.55);
+
+  z-index: 30;
+
+  pointer-events: none;
+}
+
+.videoSpinner {
+  width: 55px;
+  height: 55px;
+
+  border: 4px solid rgba(255, 255, 255, 0.2);
+  border-top: 4px solid #00b4d8;
+
+  border-radius: 50%;
+
+  animation: videoSpin 0.8s linear infinite;
+}
+
+
+.videoLoadingText {
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  letter-spacing: 1px;
+
+  text-align: center;
+
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.videoErrorText {
+  max-width: 85%;
+
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  text-align: center;
+}
+
+
+/* =========================================
+   VIDEO PLAYER CONTROLS
+========================================= */
+
+.videoPlayerControls {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  width: min(650px, 85%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transform: translateX(-50%);
+  z-index: 60;
+}
+
+/* VIDEO TIMELINE */
+
+.videoTimeline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 14px;
+  background: rgba(0, 20, 34, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+}
+
+.videoTime {
+  min-width: 43px;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* PROGRESS BAR */
+
+.videoProgress {
+  flex: 1;
+  width: 100%;
+  height: 5px;
+  appearance: none;
+  -webkit-appearance: none;
+  border-radius: 10px;
+  outline: none;
+  cursor: pointer;
+
+  background: linear-gradient(
+    to right,
+    #00b4d8 var(--video-progress, 0%),
+    rgba(255, 255, 255, 0.3) var(--video-progress, 0%)
+  );
+}
+
+.videoProgress::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #00b4d8;
+  border: 2px solid #ffffff;
+  cursor: pointer;
+}
+
+.videoProgress::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #00b4d8;
+  border: 2px solid #ffffff;
+  cursor: pointer;
+}
+
+.videoProgress:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* PLAYBACK BUTTONS */
+
+.videoPlayerControls .mediaControls {
+  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transform: none;
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+
+/* =========================================
+   BUFFERING NOTIFICATION
+========================================= */
+
+.bufferingNotice {
+  position: absolute;
+  top: 85px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 13px 20px;
+  transform: translateX(-50%);
+  background: rgba(0, 20, 34, 0.9);
+  border: 1px solid rgba(0, 180, 216, 0.5);
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  z-index: 65;
+  pointer-events: none;
+}
+
+.bufferingSpinner {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #00b4d8;
+  border-radius: 50%;
+  animation: videoSpin 0.7s linear infinite;
+}
+
+/* =========================================
+   MOBILE VIDEO CONTROLS
+========================================= */
+
+@media (max-width: 768px) {
+  .videoPlayerControls {
+    width: 92%;
+    bottom: 12px;
+    gap: 7px;
+  }
+
+  .videoTimeline {
+    gap: 7px;
+    padding: 8px;
+  }
+
+  .videoTime {
+    min-width: 36px;
+    font-size: 10px;
+  }
+
+  .bufferingNotice {
+    top: 65px;
+    padding: 10px 13px;
+    font-size: 11px;
+  }
+}
+
+@keyframes videoSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}

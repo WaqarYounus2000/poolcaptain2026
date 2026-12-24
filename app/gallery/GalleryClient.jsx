@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState, useRef, useCallback } from "react";
@@ -28,27 +29,45 @@ export default function GalleryClient() {
   const [isPlaying, setIsPlaying] = useState(true);
   const [muted, setMuted] = useState(true);
 
-  // =========================================
-  // GALLERY FILTER STATES
-  // =========================================
+  // VIDEO LOADING / BUFFERING
+  const [videoStatus, setVideoStatus] = useState("loading");
 
+  // VIDEO TIMELINE
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+
+  // GALLERY FILTERS
   const [activeFilter, setActiveFilter] = useState("all");
   const [searchTerm, setSearchTerm] = useState("");
   const [sortOrder, setSortOrder] = useState("latest");
 
   const videoRef = useRef(null);
 
-  // =========================================
   // CHECK VIDEO
-  // =========================================
-
   const isVideo = (url = "") =>
     /\.(mp4|webm|ogg)(\?.*)?$/i.test(url);
 
-  // =========================================
-  // FILTER AND SORT MEDIA
-  // =========================================
+  // FORMAT VIDEO TIME
+  const formatTime = (time) => {
+    if (!Number.isFinite(time) || time < 0) {
+      return "00:00";
+    }
 
+    const minutes = Math.floor(time / 60);
+    const seconds = Math.floor(time % 60);
+
+    return `${String(minutes).padStart(2, "0")}:${String(
+      seconds
+    ).padStart(2, "0")}`;
+  };
+
+  // RESET VIDEO TIMELINE
+  const resetVideoTimeline = () => {
+    setCurrentTime(0);
+    setDuration(0);
+  };
+
+  // FILTER AND SORT MEDIA
   const filteredMedia = media
     .filter((item) => {
       const video = isVideo(item.image);
@@ -89,19 +108,13 @@ export default function GalleryClient() {
       }
     });
 
-  // =========================================
   // CURRENT LIGHTBOX ITEM
-  // =========================================
-
   const currentItem =
     selectedIndex !== null ? filteredMedia[selectedIndex] : null;
 
   const currentUrl = currentItem?.image || "";
 
-  // =========================================
-  // FETCH DYNAMIC GALLERY MEDIA
-  // =========================================
-
+  // FETCH GALLERY MEDIA
   useEffect(() => {
     let isMounted = true;
 
@@ -142,16 +155,16 @@ export default function GalleryClient() {
     };
   }, []);
 
-  // =========================================
-  // LIGHTBOX NAVIGATION
-  // =========================================
-
+  // LIGHTBOX CLOSE
   const closeLightbox = useCallback(() => {
     setSelectedIndex(null);
     setIsPlaying(true);
     setMuted(true);
+    setVideoStatus("loading");
+    resetVideoTimeline();
   }, []);
 
+  // NEXT MEDIA
   const next = useCallback(() => {
     setSelectedIndex((previous) => {
       if (previous === null || filteredMedia.length === 0) {
@@ -163,8 +176,11 @@ export default function GalleryClient() {
 
     setIsPlaying(true);
     setMuted(true);
+    setVideoStatus("loading");
+    resetVideoTimeline();
   }, [filteredMedia.length]);
 
+  // PREVIOUS MEDIA
   const prev = useCallback(() => {
     setSelectedIndex((previous) => {
       if (previous === null || filteredMedia.length === 0) {
@@ -176,12 +192,11 @@ export default function GalleryClient() {
 
     setIsPlaying(true);
     setMuted(true);
+    setVideoStatus("loading");
+    resetVideoTimeline();
   }, [filteredMedia.length]);
 
-  // =========================================
   // KEYBOARD CONTROLS
-  // =========================================
-
   useEffect(() => {
     if (selectedIndex === null) return;
 
@@ -198,10 +213,7 @@ export default function GalleryClient() {
     };
   }, [selectedIndex, closeLightbox, next, prev]);
 
-  // =========================================
-  // VIDEO CONTROLS
-  // =========================================
-
+  // PLAY / PAUSE
   const togglePlay = async () => {
     const video = videoRef.current;
 
@@ -209,6 +221,10 @@ export default function GalleryClient() {
 
     try {
       if (video.paused) {
+        if (video.readyState < 3) {
+          setVideoStatus("loading");
+        }
+
         await video.play();
         setIsPlaying(true);
       } else {
@@ -221,6 +237,7 @@ export default function GalleryClient() {
     }
   };
 
+  // MUTE / UNMUTE
   const toggleMute = () => {
     const video = videoRef.current;
 
@@ -230,6 +247,41 @@ export default function GalleryClient() {
     setMuted(video.muted);
   };
 
+  // UPDATE TIMELINE
+  const handleVideoTimeUpdate = (event) => {
+    const video = event.currentTarget;
+
+    setCurrentTime(video.currentTime || 0);
+
+    if (Number.isFinite(video.duration)) {
+      setDuration(video.duration);
+    }
+  };
+
+  // VIDEO METADATA
+  const handleLoadedMetadata = (event) => {
+    const video = event.currentTarget;
+
+    if (Number.isFinite(video.duration)) {
+      setDuration(video.duration);
+    }
+  };
+
+  // SEEK VIDEO
+  const handleSeek = (event) => {
+    const video = videoRef.current;
+
+    if (!video || !Number.isFinite(video.duration)) {
+      return;
+    }
+
+    const newTime = Number(event.target.value);
+
+    video.currentTime = newTime;
+    setCurrentTime(newTime);
+  };
+
+  // FULLSCREEN
   const toggleFullScreen = () => {
     const element = document.querySelector(
       `.${styles.lightboxBox}`
@@ -242,21 +294,14 @@ export default function GalleryClient() {
     }
   };
 
-  // =========================================
   // RENDER
-  // =========================================
-
   return (
     <main className={styles.galleryPage}>
 
-      {/* =====================================
-          HERO SECTION
-      ===================================== */}
+      {/* HERO SECTION */}
 
       <section className={styles.galleryHero}>
-
         <div className={styles.heroContent}>
-
           <span className={styles.heroEyebrow}>
             POOL CAPTAIN
             <span />
@@ -275,32 +320,22 @@ export default function GalleryClient() {
           </p>
 
           <div className={styles.heroBottom}>
-
             <div className={styles.heroLine} />
-
-            <span>
-              DESIGN. QUALITY. EXPERIENCE.
-            </span>
-
+            <span>DESIGN. QUALITY. EXPERIENCE.</span>
           </div>
-
         </div>
 
         <div className={styles.heroDecoration}>
           <div className={styles.heroCircle} />
           <div className={styles.heroCircleSmall} />
         </div>
-
       </section>
 
-      {/* =====================================
-          GALLERY INTRODUCTION
-      ===================================== */}
+      {/* GALLERY SECTION */}
 
       <section className={styles.gallerySection}>
 
         <div className={styles.sectionHeading}>
-
           <div>
             <span className={styles.sectionEyebrow}>
               EXPLORE OUR WORK
@@ -319,32 +354,25 @@ export default function GalleryClient() {
           {!loading && media.length > 0 && (
             <div className={styles.mediaCount}>
               <FaImages />
+
               <span>
                 {filteredMedia.length} / {media.length} Media Items
               </span>
             </div>
           )}
-
         </div>
 
-        {/* =====================================
-            PREMIUM GALLERY FILTER TOOLBAR
-        ===================================== */}
+        {/* FILTER TOOLBAR */}
 
         {!loading && media.length > 0 && (
-
           <div className={styles.filterToolbar}>
 
-            {/* MEDIA TYPE FILTERS */}
-
             <div className={styles.filterTabs}>
-
               {[
                 { label: "All Media", value: "all" },
                 { label: "Images", value: "images" },
                 { label: "Videos", value: "videos" },
               ].map((filter) => (
-
                 <button
                   key={filter.value}
                   type="button"
@@ -352,27 +380,19 @@ export default function GalleryClient() {
                     setActiveFilter(filter.value);
                     setSelectedIndex(null);
                   }}
-                  className={`${styles.filterTab} ${
-                    activeFilter === filter.value
+                  className={`${styles.filterTab} ${activeFilter === filter.value
                       ? styles.activeFilterTab
                       : ""
-                  }`}
+                    }`}
                 >
                   {filter.label}
                 </button>
-
               ))}
-
             </div>
-
-            {/* SORT AND SEARCH */}
 
             <div className={styles.filterActions}>
 
-              {/* SORT DROPDOWN */}
-
               <div className={styles.sortWrapper}>
-
                 <select
                   value={sortOrder}
                   onChange={(event) => {
@@ -382,31 +402,14 @@ export default function GalleryClient() {
                   aria-label="Sort gallery"
                   className={styles.sortSelect}
                 >
-
-                  <option value="latest">
-                    Latest First
-                  </option>
-
-                  <option value="oldest">
-                    Oldest First
-                  </option>
-
-                  <option value="name-asc">
-                    Filename A-Z
-                  </option>
-
-                  <option value="name-desc">
-                    Filename Z-A
-                  </option>
-
+                  <option value="latest">Latest First</option>
+                  <option value="oldest">Oldest First</option>
+                  <option value="name-asc">Filename A-Z</option>
+                  <option value="name-desc">Filename Z-A</option>
                 </select>
-
               </div>
 
-              {/* SEARCH */}
-
               <div className={styles.searchWrapper}>
-
                 <input
                   type="search"
                   placeholder="Search gallery..."
@@ -418,21 +421,15 @@ export default function GalleryClient() {
                   aria-label="Search gallery by filename"
                   className={styles.gallerySearch}
                 />
-
               </div>
 
             </div>
-
           </div>
-
         )}
 
-        {/* =====================================
-            LOADING STATE
-        ===================================== */}
+        {/* GALLERY LOADING */}
 
         {loading ? (
-
           <div className={styles.loaderGrid}>
             {Array.from({ length: 8 }).map((_, index) => (
               <div
@@ -441,12 +438,7 @@ export default function GalleryClient() {
               />
             ))}
           </div>
-
         ) : media.length > 0 ? (
-
-          /* =====================================
-              GALLERY GRID
-          ===================================== */
 
           filteredMedia.length > 0 ? (
 
@@ -465,6 +457,8 @@ export default function GalleryClient() {
                       setSelectedIndex(index);
                       setIsPlaying(true);
                       setMuted(true);
+                      setVideoStatus("loading");
+                      resetVideoTimeline();
                     }}
                     aria-label={`View gallery item ${index + 1}`}
                   >
@@ -472,19 +466,25 @@ export default function GalleryClient() {
                     <div className={styles.imageWrapper}>
 
                       {video ? (
-
-                        <video
-                          src={url}
-                          className={styles.galleryImg}
-                          muted
-                          autoPlay
-                          loop
-                          playsInline
-                          preload="metadata"
-                        />
-
+                        item.thumbnail ? (
+                          <Image
+                            src={item.thumbnail}
+                            alt={`Pool Captain video thumbnail ${index + 1}`}
+                            fill
+                            sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw"
+                            className={styles.galleryImg}
+                            loading="lazy"
+                            unoptimized
+                          />
+                        ) : (
+                          <video
+                            src={url}
+                            muted
+                            playsInline
+                            preload="none"
+                          />
+                        )
                       ) : (
-
                         <Image
                           src={url}
                           alt={`Pool Captain swimming pool project and installation ${index + 1}`}
@@ -494,7 +494,6 @@ export default function GalleryClient() {
                           loading="lazy"
                           unoptimized
                         />
-
                       )}
 
                       {/* WATERMARK */}
@@ -522,12 +521,10 @@ export default function GalleryClient() {
 
                       <div className={styles.cardOverlay}>
                         <span>VIEW PROJECT</span>
-
                         <FaExpand />
                       </div>
 
                     </div>
-
                   </button>
                 );
               })}
@@ -536,50 +533,32 @@ export default function GalleryClient() {
 
           ) : (
 
-            /* =====================================
-                FILTER EMPTY STATE
-            ===================================== */
-
             <div className={styles.emptyState}>
-
               <FaImages />
-
               <h3>No Matching Media Found</h3>
-
               <p>
                 Try another search term or select a different filter.
               </p>
-
             </div>
 
           )
 
         ) : (
 
-          /* =====================================
-              EMPTY STATE
-          ===================================== */
-
           <div className={styles.emptyState}>
-
             <FaImages />
-
             <h3>Gallery Coming Soon</h3>
-
             <p>
               Our project gallery is being updated.
               Please visit again soon.
             </p>
-
           </div>
 
         )}
 
       </section>
 
-      {/* =====================================
-          LIGHTBOX
-      ===================================== */}
+      {/* LIGHTBOX */}
 
       {selectedIndex !== null && currentItem && (
 
@@ -608,8 +587,32 @@ export default function GalleryClient() {
                 muted={muted}
                 playsInline
                 controls={false}
-                onPlay={() => setIsPlaying(true)}
+                preload="metadata"
+
+                onLoadStart={() => {
+                  setVideoStatus("loading");
+                  resetVideoTimeline();
+                }}
+
+                onLoadedMetadata={handleLoadedMetadata}
+
+                onTimeUpdate={handleVideoTimeUpdate}
+
+                onWaiting={() => setVideoStatus("buffering")}
+
+                onCanPlay={() => setVideoStatus("ready")}
+
+                onPlaying={() => {
+                  setVideoStatus("ready");
+                  setIsPlaying(true);
+                }}
+
                 onPause={() => setIsPlaying(false)}
+
+                onEnded={() => setIsPlaying(false)}
+
+                onError={() => setVideoStatus("error")}
+
                 className={styles.lightboxVideo}
               />
 
@@ -627,6 +630,53 @@ export default function GalleryClient() {
 
             )}
 
+            {/* INITIAL LOADING / ERROR */}
+
+            {isVideo(currentUrl) &&
+              (videoStatus === "loading" ||
+                videoStatus === "error") && (
+
+                <div className={styles.videoLoadingOverlay}>
+
+                  {videoStatus === "error" ? (
+
+                    <p className={styles.videoErrorText}>
+                      Unable to load this video. Please try again.
+                    </p>
+
+                  ) : (
+
+                    <>
+                      <div className={styles.videoSpinner} />
+
+                      <span className={styles.videoLoadingText}>
+                        Loading video...
+                      </span>
+                    </>
+
+                  )}
+
+                </div>
+              )}
+
+            {/* BUFFERING NOTIFICATION */}
+
+            {isVideo(currentUrl) &&
+              videoStatus === "buffering" && (
+
+                <div
+                  className={styles.bufferingNotice}
+                  role="status"
+                  aria-live="polite"
+                >
+                  <div className={styles.bufferingSpinner} />
+
+                  <span>
+                    Buffering video... Please wait
+                  </span>
+                </div>
+              )}
+
             {/* WATERMARK */}
 
             <div
@@ -641,7 +691,7 @@ export default function GalleryClient() {
               />
             </div>
 
-            {/* CLOSE BUTTON */}
+            {/* CLOSE */}
 
             <button
               type="button"
@@ -652,7 +702,7 @@ export default function GalleryClient() {
               <FaTimes />
             </button>
 
-            {/* LEFT NAVIGATION */}
+            {/* PREVIOUS */}
 
             {filteredMedia.length > 1 && (
               <button
@@ -665,7 +715,7 @@ export default function GalleryClient() {
               </button>
             )}
 
-            {/* RIGHT NAVIGATION */}
+            {/* NEXT */}
 
             {filteredMedia.length > 1 && (
               <button
@@ -678,12 +728,46 @@ export default function GalleryClient() {
               </button>
             )}
 
-            {/* MEDIA CONTROLS */}
+            {/* VIDEO CONTROLS */}
 
-            <div className={styles.mediaControls}>
+            {isVideo(currentUrl) && (
 
-              {isVideo(currentUrl) && (
-                <>
+              <div className={styles.videoPlayerControls}>
+
+                {/* TIMELINE */}
+
+                <div className={styles.videoTimeline}>
+
+                  <span className={styles.videoTime}>
+                    {formatTime(currentTime)}
+                  </span>
+
+                  <input
+                    type="range"
+                    min="0"
+                    max={duration || 0}
+                    step="0.1"
+                    value={Math.min(currentTime, duration || 0)}
+                    onChange={handleSeek}
+                    className={styles.videoProgress}
+                    style={{
+                      "--video-progress": duration
+                        ? `${(currentTime / duration) * 100}%`
+                        : "0%",
+                    }}
+                    aria-label="Video playback timeline"
+                    disabled={!duration}
+                  />
+
+                  <span className={styles.videoTime}>
+                    {formatTime(duration)}
+                  </span>
+
+                </div>
+
+                {/* PLAYBACK BUTTONS */}
+
+                <div className={styles.mediaControls}>
 
                   <button
                     type="button"
@@ -701,18 +785,34 @@ export default function GalleryClient() {
                     {muted ? <FaVolumeMute /> : <FaVolumeUp />}
                   </button>
 
-                </>
-              )}
+                  <button
+                    type="button"
+                    onClick={toggleFullScreen}
+                    aria-label="Toggle fullscreen"
+                  >
+                    <FaExpand />
+                  </button>
 
-              <button
-                type="button"
-                onClick={toggleFullScreen}
-                aria-label="Toggle fullscreen"
-              >
-                <FaExpand />
-              </button>
+                </div>
 
-            </div>
+              </div>
+            )}
+
+            {/* IMAGE FULLSCREEN */}
+
+            {!isVideo(currentUrl) && (
+
+              <div className={styles.mediaControls}>
+                <button
+                  type="button"
+                  onClick={toggleFullScreen}
+                  aria-label="Toggle fullscreen"
+                >
+                  <FaExpand />
+                </button>
+              </div>
+
+            )}
 
             {/* IMAGE COUNTER */}
 
@@ -721,9 +821,7 @@ export default function GalleryClient() {
             </div>
 
           </div>
-
         </div>
-
       )}
 
     </main>

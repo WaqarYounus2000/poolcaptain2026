@@ -32,7 +32,7 @@ const navigationLinks = [
       },
       {
         name: "Pool Filtration",
-        href: "/pool-services/pool-filtration",
+        href: "/pool-services/filtration-systems",
       },
       {
         name: "Pool Repair",
